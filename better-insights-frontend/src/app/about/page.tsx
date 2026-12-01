@@ -180,10 +180,10 @@ export default function AboutPage() {
         aria-label="Call to Action"
       >
         <div className="bi-container relative z-10">
-          <div className="bg-[#1B1411] text-[#FAF5F0] rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl text-center">
-            {/* Ambient Accent Glow */}
+          <div className="bg-[#141518] text-[#FAF5F0] rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden border border-white/10 shadow-2xl text-center">
+            {/* Ambient Depth Accent */}
             <div
-              className="absolute -bottom-40 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.12] blur-[150px] rounded-full pointer-events-none"
+              className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
               aria-hidden="true"
             />
 

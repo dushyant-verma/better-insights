@@ -75,24 +75,24 @@ export function InsightsExplorer({
   const hasMore = visibleCount < filteredPosts.length;
 
   return (
-    <section id="bi-insights-feed" className="py-20 sm:py-28 bg-[#FAF5F0] border-b border-black/8 select-none scroll-mt-24">
+    <section id="bi-insights-feed" className="py-20 sm:py-28 bg-[#0D0D0F] text-white border-b border-white/10 select-none scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-2 text-[#66574F] text-xs font-mono mb-2">
+            <div className="flex items-center gap-2 text-neutral-400 text-xs font-mono mb-2">
               <Filter className="w-3.5 h-3.5 text-[#CBFC6B]" />
               <span className="uppercase tracking-widest font-semibold">Browse Archive</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-semibold sm:font-bold tracking-[-0.03em] text-[#1B1411] [font-family:'Host_Grotesk',sans-serif]">
+            <h2 className="text-3xl sm:text-4xl font-semibold sm:font-bold tracking-[-0.03em] text-white [font-family:'Host_Grotesk',sans-serif]">
               Latest insights
             </h2>
           </div>
 
-          <div className="text-xs text-[#66574F] font-mono">
-            Showing <span className="font-bold text-[#1B1411]">{visiblePosts.length}</span> of{" "}
-            <span className="font-bold text-[#1B1411]">{filteredPosts.length}</span> Published Perspectives
+          <div className="text-xs text-neutral-400 font-mono">
+            Showing <span className="font-bold text-white">{visiblePosts.length}</span> of{" "}
+            <span className="font-bold text-white">{filteredPosts.length}</span> Published Perspectives
           </div>
         </div>
 
@@ -105,8 +105,8 @@ export function InsightsExplorer({
               onClick={() => handleSelectCategory("all")}
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 ${
                 selectedCategory === "all"
-                  ? "bg-[#1B1411] text-[#FAF5F0] shadow-sm scale-105"
-                  : "bg-white text-[#66574F] hover:text-[#1B1411] border border-black/8 hover:border-black/20"
+                  ? "bg-[#CBFC6B] text-[#111113] shadow-sm scale-105"
+                  : "bg-[#141518] text-neutral-300 hover:text-white border border-white/10 hover:border-white/25"
               }`}
             >
               All Topics ({initialPosts.length})
@@ -122,8 +122,8 @@ export function InsightsExplorer({
                   onClick={() => handleSelectCategory(cat.slug)}
                   className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 ${
                     isSelected
-                      ? "bg-[#1B1411] text-[#FAF5F0] shadow-sm scale-105"
-                      : "bg-white text-[#66574F] hover:text-[#1B1411] border border-black/8 hover:border-black/20"
+                      ? "bg-[#CBFC6B] text-[#111113] shadow-sm scale-105"
+                      : "bg-[#141518] text-neutral-300 hover:text-white border border-white/10 hover:border-white/25"
                   }`}
                 >
                   {cat.name.replace(/&amp;/g, "&")} ({cat.count})
@@ -141,12 +141,12 @@ export function InsightsExplorer({
             ))}
           </div>
         ) : (
-          <div className="py-20 text-center bg-white rounded-[1.75rem] border border-black/8 p-8">
-            <p className="text-sm text-[#66574F] mb-4">No articles found in this category.</p>
+          <div className="py-20 text-center bg-[#141518] rounded-[1.75rem] border border-white/10 p-8">
+            <p className="text-sm text-neutral-300 mb-4">No articles found in this category.</p>
             <button
               type="button"
               onClick={() => handleSelectCategory("all")}
-              className="px-6 py-2.5 bg-[#1B1411] text-[#FAF5F0] text-xs font-bold uppercase tracking-wider rounded-full hover:bg-black transition-all"
+              className="px-6 py-2.5 bg-[#CBFC6B] text-[#111113] text-xs font-bold uppercase tracking-wider rounded-full transition-all"
             >
               View All Topics
             </button>
@@ -159,7 +159,7 @@ export function InsightsExplorer({
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + POSTS_PER_PAGE)}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1B1411] text-[#FAF5F0] text-xs font-bold uppercase tracking-wider rounded-full hover:bg-black hover:scale-105 active:scale-95 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#141518] text-white border border-white/15 text-xs font-bold uppercase tracking-wider rounded-full hover:bg-white/10 hover:scale-105 active:scale-95 transition-all shadow-sm"
             >
               <span>Load More Perspectives</span>
               <ChevronRight className="w-4 h-4 rotate-90" />
@@ -203,13 +203,13 @@ function PostCard({ post }: { post: WPPost }) {
   const readTime = Math.max(2, Math.ceil(words / 190));
 
   return (
-    <article className="bg-white rounded-[28px] sm:rounded-[32px] border border-black/8 overflow-hidden flex flex-col justify-between group shadow-sm hover:border-black/20 hover:shadow-md transition-all duration-300">
+    <article className="bg-[#141518] rounded-[28px] sm:rounded-[32px] border border-white/10 overflow-hidden flex flex-col justify-between group shadow-sm hover:border-white/25 hover:shadow-xl transition-all duration-300">
       <div>
         {/* Featured Image */}
         <Link
           href={`/insights/${post.slug}`}
           data-cursor-image="true"
-          className="relative aspect-[16/11] w-full overflow-hidden bg-[#FAF5F0] block"
+          className="relative aspect-[16/11] w-full overflow-hidden bg-[#0E0F10] block"
           tabIndex={-1}
           aria-hidden="true"
         >
@@ -222,7 +222,7 @@ function PostCard({ post }: { post: WPPost }) {
             onError={() => setImgSrc("/images/blog01.webp")}
           />
           <div className="absolute top-4 left-4">
-            <span className="px-3.5 py-1.5 bg-white text-[#111113] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+            <span className="px-3.5 py-1.5 bg-[#141518]/90 text-white border border-white/15 backdrop-blur-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-full shadow-sm">
               {catName.replace(/&amp;/g, "&")}
             </span>
           </div>
@@ -230,9 +230,9 @@ function PostCard({ post }: { post: WPPost }) {
 
         {/* Card Content */}
         <div className="p-6 sm:p-7 pb-4">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#66574F]/70 mb-3">
+          <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-3">
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#86efac] text-[#CBFC6B]" />
+              <Calendar className="w-3.5 h-3.5 text-[#CBFC6B]" />
               <span>{date}</span>
             </div>
             <div className="flex items-center gap-1">
@@ -241,19 +241,19 @@ function PostCard({ post }: { post: WPPost }) {
             </div>
           </div>
 
-          <h3 className="text-lg font-semibold sm:font-bold text-[#1B1411] leading-snug group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
-            <Link href={`/insights/${post.slug}`} className="group-hover:text-[#CBFC6B] transition-colors">
+          <h3 className="text-lg font-semibold sm:font-bold text-white leading-snug transition-colors [font-family:'Host_Grotesk',sans-serif]">
+            <Link href={`/insights/${post.slug}`} className="transition-colors">
               {cleanTitle}
             </Link>
           </h3>
 
-          <p className="mt-3 text-xs sm:text-sm text-[#66574F] leading-relaxed font-normal">
+          <p className="mt-3 text-xs sm:text-sm text-neutral-300 leading-relaxed font-normal">
             {excerpt}
           </p>
         </div>
       </div>
 
-      <div className="p-6 sm:p-7 pt-4 border-t border-black/5 mt-4 flex items-center justify-between">
+      <div className="p-6 sm:p-7 pt-4 border-t border-white/10 mt-4 flex items-center justify-between">
         <BlobButton
           href={`/insights/${post.slug}`}
           size="sm"

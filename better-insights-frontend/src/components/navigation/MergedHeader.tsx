@@ -549,7 +549,7 @@ export function MergedHeader() {
                 openMarketingPlanModal();
               }}
               className="shape-cta-btn"
-              aria-label="Start a project"
+              aria-label="Book a Call"
             >
               {/* Filtered Container for Gooey Connection */}
               <div
@@ -557,7 +557,7 @@ export function MergedHeader() {
                 style={{ filter: "url(#biButtonFilter)" }}
               >
                 <div className="shape-cta-pill">
-                  <span>Start a project</span>
+                  <span>Book a Call</span>
                 </div>
                 <div className="shape-cta-blob" />
               </div>
@@ -742,14 +742,14 @@ export function MergedHeader() {
               }}
               style={{ width: "100%" }}
               aria-haspopup="dialog"
-              aria-label="Start a project"
+              aria-label="Book a Call"
             >
               <div
                 className="shape-cta-filter-wrap"
                 style={{ filter: "url(#biButtonFilter)" }}
               >
                 <div className="shape-cta-pill" style={{ flex: 1, justifyContent: "center" }}>
-                  <span>Start a project</span>
+                  <span>Book a Call</span>
                 </div>
                 <div className="shape-cta-blob" />
               </div>

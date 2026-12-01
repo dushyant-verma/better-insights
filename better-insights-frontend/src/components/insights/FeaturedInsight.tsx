@@ -39,23 +39,23 @@ export function FeaturedInsight({ post }: FeaturedInsightProps) {
   const readTime = Math.max(2, Math.ceil(words / 180));
 
   return (
-    <section className="py-14 sm:py-20 bg-[#FAF5F0] border-b border-black/8 select-none" aria-label="Featured Insight">
+    <section className="py-14 sm:py-20 bg-[#0E0F10] border-b border-white/10 select-none" aria-label="Featured Insight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Eyebrow */}
         <div className="flex items-center gap-2 mb-6">
           <Sparkles className="w-4 h-4 text-[#CBFC6B]" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#66574F]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
             Featured Perspective
           </span>
         </div>
 
         {/* Editorial Feature Card */}
-        <div className="bg-white rounded-[1.75rem] border border-black/8 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group">
+        <div className="bg-[#141518] rounded-[1.75rem] border border-white/10 overflow-hidden shadow-xl hover:border-white/20 transition-all duration-500 group">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             
             {/* Visual Column */}
-            <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] lg:min-h-[500px] bg-[#FAF5F0] overflow-hidden">
+            <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] lg:min-h-[500px] bg-[#0D0D0F] overflow-hidden">
               <Link href={`/insights/${post.slug}`} data-cursor-image="true" className="block h-full w-full relative" tabIndex={-1} aria-hidden="true">
                 <Image
                   src={imgSrc}
@@ -68,7 +68,7 @@ export function FeaturedInsight({ post }: FeaturedInsightProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                 <div className="absolute top-6 left-6">
-                  <span className="px-4 py-1.5 bg-[#1B1411]/90 text-[#FAF5F0] backdrop-blur-md text-[11px] font-bold uppercase tracking-widest rounded-full shadow-md">
+                  <span className="px-4 py-1.5 bg-[#141518]/90 text-white border border-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-widest rounded-full shadow-md">
                     Featured
                   </span>
                 </div>
@@ -76,40 +76,40 @@ export function FeaturedInsight({ post }: FeaturedInsightProps) {
             </div>
 
             {/* Content Column */}
-            <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-white">
+            <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-[#141518]">
               <div>
                 {/* Meta Row */}
                 <div className="flex flex-wrap items-center gap-3 text-xs mb-5">
-                  <span className="px-3.5 py-1 bg-[#EEE5DC] text-[#1B1411] text-[10px] font-bold uppercase tracking-wider rounded-full">
+                  <span className="px-3.5 py-1 bg-white/10 text-white border border-white/10 text-[10px] font-bold uppercase tracking-wider rounded-full">
                     {categoryName}
                   </span>
-                  <div className="flex items-center gap-1.5 text-[#66574F] font-mono text-[11px]">
+                  <div className="flex items-center gap-1.5 text-neutral-400 font-mono text-[11px]">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{readTime} min read</span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold sm:font-bold tracking-[-0.03em] text-[#1B1411] leading-tight group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold sm:font-bold tracking-[-0.03em] text-white leading-tight transition-colors [font-family:'Host_Grotesk',sans-serif]">
                   <Link href={`/insights/${post.slug}`}>
                     {title}
                   </Link>
                 </h2>
 
                 {/* Excerpt */}
-                <p className="mt-4 text-sm sm:text-base text-[#66574F] leading-relaxed font-normal">
+                <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed font-normal">
                   {excerpt}
                 </p>
 
                 {/* Date */}
-                <div className="mt-6 flex items-center gap-2 text-xs font-mono text-[#66574F]/70">
-                  <Calendar className="w-3.5 h-3.5" />
+                <div className="mt-6 flex items-center gap-2 text-xs font-mono text-neutral-400">
+                  <Calendar className="w-3.5 h-3.5 text-[#CBFC6B]" />
                   <time dateTime={post.date}>{formattedDate}</time>
                 </div>
               </div>
 
               {/* Action Link */}
-              <div className="mt-8 pt-6 border-t border-black/8 flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
                 <BlobButton
                   href={`/insights/${post.slug}`}
                   size="md"
@@ -117,7 +117,7 @@ export function FeaturedInsight({ post }: FeaturedInsightProps) {
                 >
                   Read Article
                 </BlobButton>
-                <span className="text-[11px] font-semibold text-[#66574F] uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
                   Full Analysis &rarr;
                 </span>
               </div>

@@ -63,11 +63,11 @@ export function CultureStats() {
             return (
               <div
                 key={i}
-                className="group p-8 rounded-[1.75rem] bg-[#15151A] border border-white/10 hover:border-[#CBFC6B]/40 hover:bg-[#191920] transition-all duration-300 flex flex-col justify-between shadow-xl"
+                className="group p-8 rounded-[1.75rem] bg-[#15151A] border border-white/10 hover:bg-[#191920] transition-all duration-300 flex flex-col justify-between shadow-xl"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-4xl sm:text-5xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif] group-hover:text-[#CBFC6B] transition-colors">
+                    <span className="text-4xl sm:text-5xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif] transition-colors">
                       {stat.number}
                     </span>
                     <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#CBFC6B] group-hover:scale-110 transition-transform">

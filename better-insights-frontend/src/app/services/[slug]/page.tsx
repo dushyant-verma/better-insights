@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllServices, getServiceBySlug } from "@/lib/data/services";
+import { getPosts } from "@/lib/wordpress/api";
 import { SingleServiceTemplate } from "@/components/services/SingleServiceTemplate";
 
 interface ServicePageProps {
@@ -77,5 +78,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
-  return <SingleServiceTemplate service={service} />;
+  const { posts } = await getPosts({ perPage: 8 });
+
+  return <SingleServiceTemplate service={service} posts={posts} />;
 }

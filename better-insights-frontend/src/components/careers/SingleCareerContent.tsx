@@ -100,7 +100,7 @@ export function SingleCareerContent({ career }: SingleCareerContentProps) {
           {career.whatWereLookingFor.map((trait, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#141518] border border-white/[0.06] hover:border-[#CBFC6B]/30 transition-all duration-300 list-none"
+              className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-[#141518] border border-white/[0.06] transition-all duration-300 list-none"
             >
               <div className="w-6 h-6 rounded-full bg-white/5 border border-white/10 text-[#CBFC6B] flex items-center justify-center shrink-0 mt-0.5">
                 <Sparkles className="w-3.5 h-3.5" />

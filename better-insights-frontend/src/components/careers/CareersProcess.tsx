@@ -56,7 +56,7 @@ export function CareersProcess() {
             return (
               <div
                 key={item.step}
-                className="p-8 bg-white rounded-[1.75rem] border border-black/10 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-[#CBFC6B]/40 transition-all"
+                className="p-8 bg-white rounded-[1.75rem] border border-black/10 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between mb-8">

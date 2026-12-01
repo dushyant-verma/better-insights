@@ -83,7 +83,7 @@ export function ServicesSynergy() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-[1.75rem] border border-black/10 p-8 sm:p-10 flex flex-col justify-between hover:border-[#CBFC6B]/40 transition-all hover:shadow-md"
+                className="bg-white rounded-[1.75rem] border border-black/10 p-8 sm:p-10 flex flex-col justify-between transition-all hover:shadow-md"
               >
                 <div>
                   {/* Visual Node Connection Bar */}

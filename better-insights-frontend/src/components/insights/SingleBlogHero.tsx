@@ -114,7 +114,7 @@ export function SingleBlogHero({
                   <li>
                     <Link
                       href={`/insights?category=${categorySlug}`}
-                      className="hover:text-[#CBFC6B] transition-colors"
+                      className=" transition-colors"
                     >
                       {categoryName.replace(/&amp;/g, "&")}
                     </Link>

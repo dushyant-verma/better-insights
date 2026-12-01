@@ -102,7 +102,7 @@ export function ClienteleDirectory() {
             return (
               <div
                 key={client.name}
-                className="bg-white rounded-[1.5rem] border border-black/10 p-6 flex flex-col justify-between shadow-2xs hover:shadow-lg hover:border-[#CBFC6B]/40 transition-all group"
+                className="bg-white rounded-[1.5rem] border border-black/10 p-6 flex flex-col justify-between shadow-2xs hover:shadow-lg transition-all group"
               >
                 <div>
                   {/* Logo Container */}
@@ -130,7 +130,7 @@ export function ClienteleDirectory() {
                     )}
                   </div>
 
-                  <h3 className="text-base font-semibold tracking-tight text-[#1B1411] group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                  <h3 className="text-base font-semibold tracking-tight text-[#1B1411] transition-colors [font-family:'Host_Grotesk',sans-serif]">
                     {client.name}
                   </h3>
 
@@ -146,7 +146,7 @@ export function ClienteleDirectory() {
                   {client.caseStudySlug ? (
                     <Link
                       href={`/work/${client.caseStudySlug}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1B1411] group-hover:text-[#CBFC6B] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1B1411] transition-colors"
                     >
                       <span>Read case study</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

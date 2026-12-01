@@ -15,10 +15,10 @@ export function PortfolioHero() {
   };
 
   return (
-    <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-[linear-gradient(135deg,#FAF8F5_0%,#FAF5F0_45%,#FAF5F0_80%,#F3F9F5_100%)] border-b border-black/10 select-none overflow-hidden">
+    <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-[#0D0D0F] text-white border-b border-white/10 select-none overflow-hidden">
       {/* Subtle Ambient Glow Behind Content */}
       <div
-        className="absolute -top-32 left-1/3 -translate-x-1/2 w-[700px] h-[450px] bg-[radial-gradient(circle,rgba(203, 252, 107,0.08)_0%,rgba(203, 252, 107,0.04)_50%,transparent_75%)] blur-[120px] rounded-full pointer-events-none"
+        className="absolute -top-32 left-1/3 -translate-x-1/2 w-[700px] h-[450px] bg-[#CBFC6B]/[0.06] blur-[140px] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -40,23 +40,23 @@ export function PortfolioHero() {
 
         {/* Eyebrow badge */}
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white border border-black/10 text-[#1B1411]">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white/5 border border-white/10 text-white">
             <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
             Selected works &amp; case studies
           </span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1B1411]/50">
+          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Proven business outcomes
           </span>
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.035em] text-[#1B1411] leading-[1.04] max-w-4xl [font-family:'Host_Grotesk',sans-serif]">
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.035em] text-white leading-[1.04] max-w-4xl [font-family:'Host_Grotesk',sans-serif]">
           Ideas brought to life.<br />
-          <span className="text-[#1B1411]/60">Experiences built to perform.</span>
+          <span className="text-neutral-400">Experiences built to perform.</span>
         </h1>
 
         {/* Supporting text */}
-        <p className="mt-6 text-base sm:text-lg text-[#1B1411]/70 max-w-2xl font-normal leading-relaxed">
+        <p className="mt-6 text-base sm:text-lg text-neutral-300 max-w-2xl font-normal leading-relaxed">
           Explore how strategy, creativity, and technology come together to create meaningful digital experiences.
         </p>
 
@@ -73,35 +73,35 @@ export function PortfolioHero() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#1B1411] border border-black/15 text-sm font-semibold rounded-full hover:border-black transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/5 text-white border border-white/15 text-sm font-semibold rounded-full hover:bg-white/10 transition-all shadow-sm"
           >
             <span>Start a project</span>
           </Link>
         </div>
 
         {/* Overlapping Quick Impact Counters */}
-        <div className="mt-16 pt-10 border-t border-black/10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div className="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           <div>
-            <div className="text-2xl sm:text-4xl font-semibold text-[#1B1411] tracking-tight [font-family:'Host_Grotesk',sans-serif]">100%</div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1B1411]/50 mt-1">
+            <div className="text-2xl sm:text-4xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif]">100%</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mt-1">
               Client satisfaction
             </div>
           </div>
           <div>
-            <div className="text-2xl sm:text-4xl font-semibold text-[#1B1411] tracking-tight [font-family:'Host_Grotesk',sans-serif]">36+</div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1B1411]/50 mt-1">
+            <div className="text-2xl sm:text-4xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif]">36+</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mt-1">
               Partner brands served
             </div>
           </div>
           <div>
-            <div className="text-2xl sm:text-4xl font-semibold text-[#1B1411] tracking-tight [font-family:'Host_Grotesk',sans-serif]">50+</div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1B1411]/50 mt-1">
+            <div className="text-2xl sm:text-4xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif]">50+</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mt-1">
               Solutions delivered
             </div>
           </div>
           <div>
-            <div className="text-2xl sm:text-4xl font-semibold text-[#1B1411] tracking-tight [font-family:'Host_Grotesk',sans-serif]">8+</div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1B1411]/50 mt-1">
+            <div className="text-2xl sm:text-4xl font-semibold text-white tracking-tight [font-family:'Host_Grotesk',sans-serif]">8+</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mt-1">
               Years of delivery
             </div>
           </div>

@@ -105,7 +105,7 @@ export function ClienteleStories() {
           {FEATURED_STORIES.map((story) => (
             <div
               key={story.slug}
-              className="bg-white rounded-[1.75rem] p-8 border border-black/10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#CBFC6B]/40 transition-all group"
+              className="bg-white rounded-[1.75rem] p-8 border border-black/10 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all group"
             >
               <div>
                 {/* Header row: logo & metric */}
@@ -130,7 +130,7 @@ export function ClienteleStories() {
                   {story.industry}
                 </span>
 
-                <h3 className="text-xl font-semibold tracking-tight text-[#1B1411] leading-snug group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                <h3 className="text-xl font-semibold tracking-tight text-[#1B1411] leading-snug transition-colors [font-family:'Host_Grotesk',sans-serif]">
                   {story.client}
                 </h3>
 
@@ -155,7 +155,7 @@ export function ClienteleStories() {
               <div className="mt-8 pt-4 border-t border-black/5">
                 <Link
                   href={`/work/${story.slug}`}
-                  className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#1B1411] group-hover:text-[#CBFC6B] transition-colors"
+                  className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#1B1411] transition-colors"
                 >
                   <span>Read the case study</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

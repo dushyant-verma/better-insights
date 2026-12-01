@@ -306,7 +306,7 @@ export function WhoWeAreRedesign() {
             {STATS_DATA.map((item, idx) => (
               <div
                 key={idx}
-                className="who-stat-card who-reveal-item group flex flex-col justify-between h-full bg-white border border-black/8 rounded-[24px] sm:rounded-[26px] lg:rounded-[28px] p-7 sm:p-8 lg:p-9 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03),0_12px_30px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(203, 252, 107,0.12),0_12px_24px_-6px_rgba(0,0,0,0.08)] hover:border-[#CBFC6B]/55 hover:-translate-y-1.5 transition-all duration-350 ease-out"
+                className="who-stat-card who-reveal-item group flex flex-col justify-between h-full bg-white border border-black/8 rounded-[24px] sm:rounded-[26px] lg:rounded-[28px] p-7 sm:p-8 lg:p-9 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03),0_12px_30px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_-10px_rgba(203, 252, 107,0.12),0_12px_24px_-6px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-350 ease-out"
               >
                 <div>
                   <div className="mb-4">
@@ -318,7 +318,7 @@ export function WhoWeAreRedesign() {
                       className="text-[#111827]"
                     />
                   </div>
-                  <h3 className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-[#111827] mb-2 transition-colors duration-300 group-hover:text-[#CBFC6B]">
+                  <h3 className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-[#111827] mb-2 transition-colors duration-300 group-">
                     {item.label}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed font-normal">

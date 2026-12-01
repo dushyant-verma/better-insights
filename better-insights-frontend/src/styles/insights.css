@@ -213,7 +213,7 @@
 }
 
 .bi-prose code {
-  font-family: monospace;
+  font-family: "Host Grotesk", sans-serif;
   font-size: 0.9em;
   background: rgba(0, 0, 0, 0.06);
   padding: 0.2em 0.4em;
@@ -355,7 +355,7 @@
 }
 
 .bi-prose-dark code {
-  font-family: monospace;
+  font-family: "Host Grotesk", sans-serif;
   font-size: 0.9em;
   background: rgba(255, 255, 255, 0.08);
   color: #CBFC6B;

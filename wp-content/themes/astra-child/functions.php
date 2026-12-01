@@ -8,6 +8,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$vtd_file = locate_template('visitor-tracking-demo.php');
+if ($vtd_file) { require_once $vtd_file; }
 
 /**
  * Add preconnect resource hints for Google Fonts.

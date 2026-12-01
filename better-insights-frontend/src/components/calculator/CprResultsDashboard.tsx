@@ -93,7 +93,7 @@ Calculated via Better Insights CPR Calculator: http://localhost:3000/cpr-tool`;
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-[#CBFC6B] hover:text-[#1B1411] text-white text-xs font-semibold rounded-full transition-all border border-white/15"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-white text-xs font-semibold rounded-full transition-all border border-white/15"
             >
               {copied ? (
                 <>

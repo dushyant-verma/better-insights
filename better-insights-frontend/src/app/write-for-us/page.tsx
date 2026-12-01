@@ -84,7 +84,7 @@ export default function WriteForUsPage() {
           </div>
           <a
             href="mailto:editor.betterinsights@gmail.com?subject=Guest%20Blogging%20on%20Better%20Insights"
-            className="inline-flex items-center gap-2 px-5 py-2 bg-white text-[#1B1411] font-semibold text-xs rounded-full hover:bg-[#CBFC6B] hover:text-[#1B1411] transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2 bg-white text-[#1B1411] font-semibold text-xs rounded-full transition-all"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>Email Editorial Pitch</span>
@@ -211,7 +211,7 @@ export default function WriteForUsPage() {
                 <div className="pt-2">
                   <a
                     href="mailto:editor.betterinsights@gmail.com?subject=Guest%20Blogging%20on%20Better%20Insights"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#1B1411] text-white text-xs font-semibold rounded-full hover:bg-[#CBFC6B] hover:text-[#1B1411] transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#1B1411] text-white text-xs font-semibold rounded-full transition-all shadow-sm"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Email Editorial Team</span>

@@ -450,7 +450,7 @@
 }
 
 .shape-back-to-top-link:hover {
-  color: #CBFC6B;
+  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -662,7 +662,6 @@
 }
 
 .shape-footer-nav-link:hover {
-  color: #CBFC6B;
   transform: translateX(2px);
 }
 
@@ -720,7 +719,7 @@
 }
 
 .shape-contact-item a:hover {
-  color: #CBFC6B;
+  color: #FFFFFF;
 }
 
 .shape-contact-icon {
@@ -842,5 +841,5 @@
 }
 
 .shape-footer-legal-links a:hover {
-  color: #CBFC6B;
+  color: rgba(255, 255, 255, 0.55);
 }

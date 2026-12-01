@@ -105,7 +105,7 @@ export function StackingCapabilitiesCards({ capabilities }: StackingCapabilities
           <div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FAF5F0] hover:text-[#CBFC6B] transition-colors group"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FAF5F0] transition-colors group"
             >
               <span>View All Services</span>
               <ArrowRight className="w-4 h-4 text-[#CBFC6B] group-hover:translate-x-1 transition-transform" />
@@ -153,7 +153,7 @@ export function StackingCapabilitiesCards({ capabilities }: StackingCapabilities
                       {cap.number}
                     </span>
                     <span className="w-px h-4 bg-black/10 shrink-0" aria-hidden="true" />
-                    <h3 className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-[#1B1411] truncate group-hover:text-[#CBFC6B] transition-colors">
+                    <h3 className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-[#1B1411] truncate transition-colors">
                       {cap.title}
                     </h3>
                   </div>
@@ -163,7 +163,7 @@ export function StackingCapabilitiesCards({ capabilities }: StackingCapabilities
                       <span className="w-1.5 h-1.5 rounded-full bg-[#CBFC6B]" />
                       <span>DOMAIN // 0{index + 1}</span>
                     </span>
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FAF5F0] border border-black/8 flex items-center justify-center text-[#1B1411] group-hover:border-[#CBFC6B] group-hover:bg-[#CBFC6B] group-hover:text-white transition-all">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FAF5F0] border border-black/8 flex items-center justify-center text-[#1B1411] transition-all">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -193,7 +193,7 @@ export function StackingCapabilitiesCards({ capabilities }: StackingCapabilities
                           {cap.badges.map((b) => (
                             <span
                               key={b}
-                              className="px-3 py-1 rounded-[14px] text-xs font-semibold bg-[#FAF5F0] border border-black/8 text-[#1B1411] hover:border-[#CBFC6B]/50 transition-colors"
+                              className="px-3 py-1 rounded-[14px] text-xs font-semibold bg-[#FAF5F0] border border-black/8 text-[#1B1411] transition-colors"
                             >
                               {b}
                             </span>

@@ -189,9 +189,9 @@ export function ContactFormSection() {
                 onClick={() => openMarketingPlanModal()}
                 icon="arrow-up-right"
                 size="md"
-                ariaLabel="Go to Project Planner"
+                ariaLabel="Book a Call"
               >
-                Go to Project Planner
+                Book a Call
               </BlobButton>
             </div>
 
@@ -200,7 +200,7 @@ export function ContactFormSection() {
               <span>Hate contact forms? </span>
               <a
                 href="mailto:contact@betterinsights.in"
-                className="text-white hover:text-[#CBFC6B] underline underline-offset-4 transition-colors font-medium"
+                className="text-white underline underline-offset-4 transition-colors font-medium"
               >
                 contact@betterinsights.in
               </a>
@@ -369,7 +369,7 @@ export function ContactFormSection() {
                 By submitting this form I accept the{" "}
                 <Link
                   href="/privacy-policy"
-                  className="text-white/70 hover:text-[#CBFC6B] underline underline-offset-2 transition-colors"
+                  className="text-white/70 underline underline-offset-2 transition-colors"
                 >
                   Privacy Policy
                 </Link>{" "}

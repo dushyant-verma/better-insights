@@ -144,9 +144,6 @@
 }
 
 .bi-culture-nav-btn:hover:not(:disabled) {
-  background: #CBFC6B;
-  border-color: #CBFC6B;
-  color: #101112;
   transform: scale(1.05);
 }
 

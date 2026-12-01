@@ -14,11 +14,11 @@ export function CareersCTA({ onOpenApplication }: CareersCTAProps) {
       aria-label="Careers Closing CTA"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="bg-[#1B1411] text-white rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-20 relative overflow-hidden shadow-2xl">
-          {/* Ambient Depth Grid & Glow */}
-          <div 
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-r from-[#CBFC6B]/15 via-[#CBFC6B]/10 to-transparent rounded-full blur-[100px] pointer-events-none" 
-            aria-hidden="true" 
+        <div className="bg-[#141518] text-white rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-20 relative overflow-hidden border border-white/10 shadow-2xl">
+          {/* Ambient Depth Accent */}
+          <div
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+            aria-hidden="true"
           />
           
           <div className="max-w-3xl">

@@ -35,9 +35,9 @@
   /* =========================================================================
      Master Typography Tokens — Made by Shape Inspired Neo-Grotesque Aesthetic
      ========================================================================= */
-  --bi-font-display: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --bi-font-heading: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --bi-font-body: "Host Grotesk", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bi-font-display: "Host Grotesk", sans-serif;
+  --bi-font-heading: "Host Grotesk", sans-serif;
+  --bi-font-body: "Host Grotesk", sans-serif;
   --bi-font-family: var(--bi-font-body);
   --font-host-grotesk: var(--bi-font-heading);
 

@@ -13,10 +13,10 @@ export function CultureJoinCTA() {
       aria-label="Join Our Team"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-[2.5rem] sm:rounded-[3rem] bg-[#141419] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-2xl text-center border border-white/10">
-          {/* Ambient Accent Radial Glow */}
+        <div className="relative rounded-[2.5rem] sm:rounded-[3rem] bg-[#141518] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-2xl text-center border border-white/10">
+          {/* Ambient Depth Accent */}
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[radial-gradient(circle,rgba(203, 252, 107,0.15)_0%,transparent_70%)] blur-[130px] pointer-events-none"
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
             aria-hidden="true"
           />
 

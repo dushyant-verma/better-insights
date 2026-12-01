@@ -8,14 +8,14 @@ import { BlobButton } from "@/components/ui/BlobButton";
 export function InsightsCTA() {
   return (
     <section 
-      className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/8 select-none relative overflow-hidden"
+      className="py-20 sm:py-28 bg-[#0E0F10] border-t border-white/10 select-none relative overflow-hidden"
       aria-label="Insights Closing Call to Action"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="bg-[#1B1411] text-[#FAF5F0] border border-black/15 rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
-          {/* Ambient Depth Glow */}
+        <div className="bg-[#141518] text-[#FAF5F0] border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+          {/* Ambient Depth Accent */}
           <div
-            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.12] blur-[140px] rounded-full pointer-events-none"
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
             aria-hidden="true"
           />
           

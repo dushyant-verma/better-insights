@@ -4,6 +4,11 @@
 
 @theme inline {
   --radius-full: 999px;
+  --font-sans: "Host Grotesk", sans-serif;
+  --font-mono: "Host Grotesk", sans-serif;
+  --font-serif: "Host Grotesk", sans-serif;
+  --default-font-family: "Host Grotesk", sans-serif;
+  --default-mono-font-family: "Host Grotesk", sans-serif;
 }
 
 @import "../styles/design-tokens.css";
@@ -113,6 +118,10 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+code, pre, kbd, samp {
+  font-family: "Host Grotesk", sans-serif;
 }
 
 /* ==========================================================================
@@ -240,7 +249,6 @@ p {
     .nav .m-icon-btn.nav__toggle:hover,
     .m-icon-btn.nav__toggle:hover {
       color: #FFFFFF !important;
-      border-color: #CBFC6B !important;
     }
     #nav .m-icon-btn.nav__toggle:hover svg,
     #nav .m-icon-btn.nav__toggle:hover svg path,

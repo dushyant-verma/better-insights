@@ -183,7 +183,7 @@ export function ReusableBlogCard({
             isActive
               ? "text-[#CBFC6B]"
               : isDark
-              ? "text-white group-hover:text-[#CBFC6B]"
+              ? "text-white group-"
               : "text-[#1B1411] group-hover:text-[#0E0F10] group-hover:underline"
           }`}
         >

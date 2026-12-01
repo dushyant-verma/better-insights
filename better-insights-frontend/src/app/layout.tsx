@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Noto_Sans } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 
-const notoSans = Noto_Sans({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-noto-sans",
+  variable: "--font-host-grotesk",
   display: "swap",
 });
 
@@ -64,16 +64,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${notoSans.variable} font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${hostGrotesk.variable} font-sans antialiased`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Onest:wght@300..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap"
           rel="stylesheet"
         />
-        <link rel="preload" href="https://fonts.gstatic.com/s/gabarito/v9/QGYtz_0dZAGKJJ4t3HtoW4U.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="icon" href="/images/cropped-BI-Favicon-32x32.webp?v=2" sizes="32x32" type="image/webp" />
         <link rel="icon" href="/images/cropped-BI-Favicon-192x192.webp?v=2" sizes="192x192" type="image/webp" />

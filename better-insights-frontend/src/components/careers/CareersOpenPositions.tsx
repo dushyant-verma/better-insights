@@ -137,7 +137,7 @@ export function CareersOpenPositions({
 
                     {/* Center: Job Title */}
                     <div className="flex-1 min-w-0 px-2 sm:px-6">
-                      <h3 className="text-sm sm:text-base md:text-lg lg:text-[19px] truncate tracking-tight text-white font-medium group-hover:text-[#CBFC6B] transition-colors duration-200 [font-family:'Host_Grotesk',sans-serif]">
+                      <h3 className="text-sm sm:text-base md:text-lg lg:text-[19px] truncate tracking-tight text-white font-medium transition-colors duration-200 [font-family:'Host_Grotesk',sans-serif]">
                         {job.title}
                       </h3>
                     </div>
@@ -149,7 +149,7 @@ export function CareersOpenPositions({
                       </span>
 
                       <div
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.06] text-white flex items-center justify-center transition-all duration-300 group-hover:bg-[#CBFC6B] group-hover:text-black group-hover:scale-105"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.06] text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105"
                         aria-hidden="true"
                       >
                         <svg

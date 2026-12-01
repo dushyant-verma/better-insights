@@ -177,7 +177,7 @@ export default function SitemapPage() {
               href="/sitemap.xml"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1B1411] text-white text-xs font-semibold rounded-full hover:bg-[#CBFC6B] hover:text-[#1B1411] transition-all shrink-0 shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1B1411] text-white text-xs font-semibold rounded-full transition-all shrink-0 shadow-sm"
             >
               <span>View XML Sitemap</span>
               <ExternalLink className="w-4 h-4" />
@@ -209,14 +209,14 @@ export default function SitemapPage() {
                       <Link
                         key={itemIdx}
                         href={item.href}
-                        className="group bg-white rounded-[1.25rem] border border-black/10 p-5 hover:border-[#CBFC6B]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                        className="group bg-white rounded-[1.25rem] border border-black/10 p-5 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-1.5">
-                            <span className="text-sm font-semibold text-[#1B1411] group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                            <span className="text-sm font-semibold text-[#1B1411] transition-colors [font-family:'Host_Grotesk',sans-serif]">
                               {item.label}
                             </span>
-                            <ChevronRight className="w-4 h-4 text-[#1B1411]/40 group-hover:text-[#CBFC6B] group-hover:translate-x-0.5 transition-all" />
+                            <ChevronRight className="w-4 h-4 text-[#1B1411]/40 group-hover:translate-x-0.5 transition-all" />
                           </div>
                           <p className="text-xs text-[#1B1411]/60 leading-relaxed font-normal">
                             {item.desc}
@@ -234,10 +234,10 @@ export default function SitemapPage() {
           </div>
 
           {/* Quick Inquiries / Contact Section */}
-          <div className="bg-[#1B1411] text-white rounded-[1.75rem] sm:rounded-[2.25rem] p-8 sm:p-12 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden shadow-xl">
-            <div 
-              className="absolute -top-24 -right-24 w-80 h-80 bg-[#CBFC6B]/10 rounded-full blur-3xl pointer-events-none" 
-              aria-hidden="true" 
+          <div className="bg-[#141518] text-white rounded-[1.75rem] sm:rounded-[2.25rem] p-8 sm:p-12 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden shadow-2xl">
+            <div
+              className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+              aria-hidden="true"
             />
             <div className="relative z-10 space-y-2 max-w-xl">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-semibold border border-white/10">

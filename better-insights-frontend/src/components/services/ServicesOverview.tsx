@@ -49,7 +49,7 @@ export function ServicesOverview({ id = "services-overview" }: ServicesOverviewP
             return (
               <div
                 key={service.id}
-                className="bg-white rounded-[1.75rem] border border-black/10 p-6 sm:p-10 lg:p-12 hover:border-[#CBFC6B]/40 transition-all shadow-xs"
+                className="bg-white rounded-[1.75rem] border border-black/10 p-6 sm:p-10 lg:p-12 transition-all shadow-xs"
               >
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
@@ -70,7 +70,7 @@ export function ServicesOverview({ id = "services-overview" }: ServicesOverviewP
                     <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1B1411] mb-4 [font-family:'Host_Grotesk',sans-serif]">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="hover:text-[#CBFC6B] transition-colors"
+                        className=" transition-colors"
                       >
                         {service.title}
                       </Link>
@@ -99,7 +99,7 @@ export function ServicesOverview({ id = "services-overview" }: ServicesOverviewP
                     <div className="flex flex-wrap items-center gap-4">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1B1411] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#CBFC6B] hover:text-[#1B1411] transition-all group shadow-xs"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1B1411] text-white text-xs font-semibold uppercase tracking-wider transition-all group shadow-xs"
                       >
                         <span>Explore service</span>
                         <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -132,7 +132,7 @@ export function ServicesOverview({ id = "services-overview" }: ServicesOverviewP
                         <span className="text-xs font-mono font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
                           {service.categoryTag}
                         </span>
-                        <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-[#CBFC6B] group-hover:text-[#1B1411] transition-colors">
+                        <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-colors">
                           <ArrowUpRight className="w-4 h-4" />
                         </span>
                       </div>

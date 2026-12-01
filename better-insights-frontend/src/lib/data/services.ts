@@ -47,6 +47,9 @@ export interface ServiceItem {
   heroVideo?: string;
   heroPoster: string;
   cardImage: string;
+  showcaseImage?: string;
+  approachImage?: string;
+  processImage?: string;
   shortDesc: string;
   categoryTag: string;
   contactServiceValue: string;
@@ -81,6 +84,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/Digital-Experiences-Built-to-Perform.webp",
     cardImage: "/images/Digital-Experiences-Built-to-Perform.webp",
+    showcaseImage: "/images/Digital-Experiences-Built-to-Perform.webp",
+    approachImage: "/images/thely-banner.jpg",
+    processImage: "/images/blog01.webp",
     shortDesc:
       "Fast, scalable digital experiences designed for growth. Headless WordPress, Next.js, and high-converting storefronts engineered for maximum performance.",
     categoryTag: "Platform Engineering",
@@ -308,6 +314,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/CRM-INTEGRATIONS.webp",
     cardImage: "/images/CRM-INTEGRATIONS.webp",
+    showcaseImage: "/images/CONNECTED-AUTOMATED.webp",
+    approachImage: "/images/Connecting-Technology-People-and-Process.webp",
+    processImage: "/images/CRM-INTEGRATIONS.webp",
     shortDesc:
       "Connect sales, marketing, and customer operations seamlessly. Custom API connectors, automated lead routing, and bidirectional data synchronization.",
     categoryTag: "Enterprise Systems",
@@ -535,6 +544,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/AI-AUTOMATION.webp",
     cardImage: "/images/AI-AUTOMATION.webp",
+    showcaseImage: "/images/Intelligent-Automation-for-Modern-Business.webp",
+    approachImage: "/images/INTELLIGENT-BY-DESIGN.webp",
+    processImage: "/images/AI-AUTOMATION.webp",
     shortDesc:
       "Practical intelligence that drives measurable operational velocity. Autonomous multi-agent workflows, intelligent document parsing, and predictive AI models.",
     categoryTag: "Applied Intelligence",
@@ -762,6 +774,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/DIGITAL-GROWTH.webp",
     cardImage: "/images/DIGITAL-GROWTH.webp",
+    showcaseImage: "/images/BUILT-FOR-BUSINESS-IMPACT.webp",
+    approachImage: "/images/hero-marketing-team.jpg",
+    processImage: "/images/blog02.webp",
     shortDesc:
       "Data-driven customer acquisition engineered for sustainable ROI. Technical search architecture, paid search scaling, conversion funnels, and retention loops.",
     categoryTag: "Revenue Acceleration",
@@ -989,6 +1004,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/DIGITAL-TRANSFORMATION.webp",
     cardImage: "/images/DIGITAL-TRANSFORMATION.webp",
+    showcaseImage: "/images/Technology-That-Moves-Business-Forward.webp",
+    approachImage: "/images/Connecting-Technology-People-and-Process.webp",
+    processImage: "/images/DIGITAL-TRANSFORMATION.webp",
     shortDesc:
       "Connecting legacy enterprise silos with modern digital agility. Holistic modernization roadmaps, decoupled cloud platforms, and paperless operational ecosystems.",
     categoryTag: "Enterprise Evolution",
@@ -1216,6 +1234,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroVideo: "/videos/2.mp4",
     heroPoster: "/images/TECHNOLOGY-ENGINEERING.webp",
     cardImage: "/images/TECHNOLOGY-ENGINEERING.webp",
+    showcaseImage: "/images/MANAGED-TECHNOLOGY.webp",
+    approachImage: "/images/Technology-That-Moves-Business-Forward.webp",
+    processImage: "/images/blog03.webp",
     shortDesc:
       "Enterprise architecture, cloud solutions, and full-stack development. High-concurrency platforms, secure legal & enterprise portals, and robust microservices.",
     categoryTag: "Core Engineering",

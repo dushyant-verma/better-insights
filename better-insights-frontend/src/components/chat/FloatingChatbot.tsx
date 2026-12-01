@@ -223,7 +223,7 @@ export function FloatingChatbot() {
                         <button
                           type="button"
                           onClick={() => handleActionClick(m.action!)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B1411] hover:bg-[#CBFC6B] hover:text-[#1B1411] text-white text-xs font-medium transition-colors shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B1411] text-white text-xs font-medium transition-colors shadow-xs"
                         >
                           <span>{m.action.label}</span>
                           <ArrowRight className="w-3 h-3" />
@@ -232,7 +232,7 @@ export function FloatingChatbot() {
                         <Link
                           href={m.action.target}
                           onClick={() => setIsOpen(false)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B1411] hover:bg-[#CBFC6B] hover:text-[#1B1411] text-white text-xs font-medium transition-colors shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B1411] text-white text-xs font-medium transition-colors shadow-xs"
                         >
                           <span>{m.action.label}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -249,7 +249,7 @@ export function FloatingChatbot() {
                           key={i}
                           type="button"
                           onClick={() => handleSend(sug)}
-                          className="px-2.5 py-1 rounded-full bg-white hover:bg-[#CBFC6B]/15 hover:text-[#CBFC6B] hover:border-[#CBFC6B]/40 border border-black/10 text-[11px] font-medium text-[#1B1411]/80 transition-colors"
+                          className="px-2.5 py-1 rounded-full bg-white border border-black/10 text-[11px] font-medium text-[#1B1411]/80 transition-colors"
                         >
                           {sug}
                         </button>

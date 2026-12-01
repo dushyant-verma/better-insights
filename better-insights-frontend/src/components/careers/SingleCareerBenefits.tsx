@@ -27,9 +27,9 @@ export function SingleCareerBenefits() {
           return (
             <div
               key={b.id}
-              className="p-6 rounded-2xl bg-[#141518] border border-white/[0.08] hover:border-[#CBFC6B]/30 transition-all duration-300 group"
+              className="p-6 rounded-2xl bg-[#141518] border border-white/[0.08] transition-all duration-300 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-white/[0.06] text-[#CBFC6B] flex items-center justify-center mb-4 group-hover:bg-[#CBFC6B] group-hover:text-black transition-all duration-300">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.06] text-[#CBFC6B] flex items-center justify-center mb-4 transition-all duration-300">
                 <Icon className="w-5 h-5 stroke-[2]" />
               </div>
               <h3 className="text-base sm:text-lg font-medium text-white mb-2 [font-family:'Host_Grotesk',sans-serif]">

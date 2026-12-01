@@ -83,7 +83,7 @@ export function CulturePeople({ onSelectMember }: CulturePeopleProps) {
               key={member.id}
               onClick={() => onSelectMember(member)}
               data-cursor-image="true"
-              className="group p-6 rounded-[2rem] bg-[#15151A] border border-white/10 hover:border-[#CBFC6B]/40 hover:bg-[#191920] transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-1.5"
+              className="group p-6 rounded-[2rem] bg-[#15151A] border border-white/10 hover:bg-[#191920] transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-1.5"
             >
               <div>
                 {/* Profile Photo Box with Rounded Container */}
@@ -109,7 +109,7 @@ export function CulturePeople({ onSelectMember }: CulturePeopleProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 hover:bg-[#CBFC6B] hover:text-[#171717] backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition-colors"
+                      className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition-colors"
                       aria-label={`${member.name}'s LinkedIn profile`}
                     >
                       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
@@ -121,7 +121,7 @@ export function CulturePeople({ onSelectMember }: CulturePeopleProps) {
 
                 {/* Name & Role */}
                 <div className="mb-3">
-                  <h3 className="text-xl font-semibold text-white tracking-tight group-hover:text-[#CBFC6B] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                  <h3 className="text-xl font-semibold text-white tracking-tight transition-colors [font-family:'Host_Grotesk',sans-serif]">
                     {member.name}
                   </h3>
                   <span className="text-xs font-mono text-[#CBFC6B] block mt-0.5">
@@ -141,7 +141,7 @@ export function CulturePeople({ onSelectMember }: CulturePeopleProps) {
                   <UserCheck className="w-3.5 h-3.5 text-[#CBFC6B]" />
                   <span>View Story &amp; Details</span>
                 </span>
-                <div className="w-7 h-7 rounded-full bg-white/5 group-hover:bg-[#CBFC6B] group-hover:text-[#171717] border border-white/10 flex items-center justify-center text-white transition-all">
+                <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white transition-all">
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>

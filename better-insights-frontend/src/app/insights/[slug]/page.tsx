@@ -246,7 +246,7 @@ export default async function InsightDetailPage({
               <div className="mt-12 flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
                 <Link
                   href="/insights"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-300 hover:text-[#CBFC6B] transition-colors bi-focus-ring"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-300 transition-colors bi-focus-ring"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Browse All Articles</span>
@@ -285,10 +285,10 @@ export default async function InsightDetailPage({
 
         {/* 4. Bottom Conversion / Consultation CTA */}
         <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-          <div className="bg-gradient-to-br from-[#16171B] to-[#0E0F10] text-white rounded-[1.75rem] sm:rounded-[2.25rem] p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl relative overflow-hidden">
-            <div 
-              className="absolute -top-24 -right-24 w-80 h-80 bg-[#CBFC6B]/10 rounded-full blur-3xl pointer-events-none" 
-              aria-hidden="true" 
+          <div className="bg-[#141518] text-white rounded-[1.75rem] sm:rounded-[2.25rem] p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl relative overflow-hidden">
+            <div
+              className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+              aria-hidden="true"
             />
             
             <div className="relative z-10 max-w-2xl">

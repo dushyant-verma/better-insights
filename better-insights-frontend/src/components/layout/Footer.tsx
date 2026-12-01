@@ -211,9 +211,9 @@ export function Footer({ onOpenLeadModal }: FooterProps) {
                     icon="arrow-up-right"
                     onClick={handleCtaClick}
                     href="/contact"
-                    ariaLabel="Start a project with Better Insights"
+                    ariaLabel="Book a Call"
                   >
-                    Start a project
+                    Book a Call
                   </BlobButton>
                 </div>
               </div>

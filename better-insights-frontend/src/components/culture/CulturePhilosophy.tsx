@@ -56,7 +56,7 @@ export function CulturePhilosophy() {
             return (
               <div
                 key={i}
-                className="p-8 sm:p-10 rounded-[2rem] bg-white border border-black/8 hover:border-[#CBFC6B]/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="p-8 sm:p-10 rounded-[2rem] bg-white border border-black/8 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#F7F4F1] border border-black/5 flex items-center justify-center text-[#CBFC6B] mb-6">

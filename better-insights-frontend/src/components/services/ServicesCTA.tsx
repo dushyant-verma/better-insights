@@ -12,6 +12,7 @@ interface ServicesCTAProps {
   ctaLabel?: string;
   contactHref?: string;
   serviceName?: string;
+  theme?: "light" | "dark";
 }
 
 export function ServicesCTA({
@@ -20,17 +21,26 @@ export function ServicesCTA({
   ctaLabel = "Discuss Your Project",
   contactHref = "/contact",
   serviceName,
+  theme = "light",
 }: ServicesCTAProps) {
   const finalHref = serviceName
     ? `/contact?service=${encodeURIComponent(serviceName)}`
     : contactHref;
+  const isDark = theme === "dark";
 
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/8 select-none">
+    <section
+      className={`py-20 sm:py-28 border-t select-none ${
+        isDark ? "bg-[#0E0F10] border-white/10" : "bg-[#FAF5F0] border-black/8"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative bg-[linear-gradient(145deg,#0C091A_0%,#180F33_45%,#0F0A24_80%,#090714_100%)] text-white rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 overflow-hidden shadow-2xl text-center border border-white/10">
-          {/* Ambient Radial Gradient Accents */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-r from-[#CBFC6B]/25 via-[#CBFC6B]/15 to-transparent rounded-full blur-[100px] pointer-events-none" />
+        <div className="relative bg-[#141518] text-white rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-14 lg:p-16 overflow-hidden shadow-2xl text-center border border-white/10">
+          {/* Ambient Depth Accent */}
+          <div
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+            aria-hidden="true"
+          />
 
           <div className="relative z-10 max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 mb-6">

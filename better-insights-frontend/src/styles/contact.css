@@ -125,7 +125,6 @@
 
 .contact__ways a:hover {
   text-decoration: underline;
-  color: #CBFC6B;
 }
 
 /* Contact Page Specific: Connect with our leadership section has dark card background */
@@ -141,7 +140,7 @@
 }
 
 #contact-ways .contact__ways a:hover {
-  color: #CBFC6B !important;
+  color: #FFFFFF !important;
 }
 
 @media (max-width: 64rem) {

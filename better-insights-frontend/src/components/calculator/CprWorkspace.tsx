@@ -387,7 +387,7 @@ export function CprWorkspace() {
             <button
               type="button"
               onClick={handleAddKeyword}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#1B1411] border border-black/15 text-xs font-semibold rounded-full hover:border-[#CBFC6B] transition-all shadow-2xs cpr-focus-ring"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#1B1411] border border-black/15 text-xs font-semibold rounded-full transition-all shadow-2xs cpr-focus-ring"
             >
               <Plus className="w-4 h-4" />
               <span>Add Keyword</span>

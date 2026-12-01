@@ -7,16 +7,12 @@ export function CprCTA() {
   return (
     <section className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/10 select-none">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#1B1411] text-white rounded-[1.75rem] sm:rounded-[2rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-xl text-center">
+        <div className="bg-[#141518] text-white rounded-[1.75rem] sm:rounded-[2rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden border border-white/10 shadow-2xl text-center">
           
-          {/* Subtle background glow */}
-          <div 
-            className="absolute -top-24 -right-24 w-80 h-80 bg-[#CBFC6B]/15 rounded-full blur-3xl pointer-events-none" 
-            aria-hidden="true" 
-          />
-          <div 
-            className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#CBFC6B]/10 rounded-full blur-3xl pointer-events-none" 
-            aria-hidden="true" 
+          {/* Ambient Depth Accent */}
+          <div
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+            aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">

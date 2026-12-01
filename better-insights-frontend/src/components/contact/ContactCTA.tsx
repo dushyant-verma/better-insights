@@ -67,7 +67,7 @@ export function ContactCTA() {
 
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-transparent text-white hover:text-[#CBFC6B] text-xs font-semibold uppercase tracking-wider rounded-full border border-white/20 hover:border-[#CBFC6B]/40 transition-all"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-transparent text-white text-xs font-semibold uppercase tracking-wider rounded-full border border-white/20 transition-all"
               >
                 <span>Explore Client Outcomes</span>
                 <ArrowUpRight className="w-4 h-4" />

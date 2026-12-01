@@ -55,7 +55,7 @@ export default async function InsightsLandingPage({
   const explorerPosts = posts;
 
   return (
-    <main className="min-h-screen bg-[#FAF5F0] text-[#1B1411]">
+    <main className="min-h-screen bg-[#0D0D0F] text-white">
       {/* Section A — Insights Hero */}
       <InsightsHero />
 

@@ -64,7 +64,7 @@ export function ServicesApproach() {
             return (
               <div
                 key={stage.step}
-                className="bg-white rounded-[1.75rem] border border-black/10 p-6 sm:p-8 flex flex-col justify-between hover:border-[#CBFC6B]/40 transition-all hover:shadow-md"
+                className="bg-white rounded-[1.75rem] border border-black/10 p-6 sm:p-8 flex flex-col justify-between transition-all hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

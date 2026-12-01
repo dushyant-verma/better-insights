@@ -43,7 +43,7 @@ export function ContactWays() {
               </div>
               <a
                 href="tel:+919509996730"
-                className="contact__way-value !text-white hover:!text-[#CBFC6B] transition-colors"
+                className="contact__way-value !text-white transition-colors"
                 style={{ color: "#FFFFFF" }}
               >
                 +91 950 999 6730
@@ -59,7 +59,7 @@ export function ContactWays() {
               </div>
               <a
                 href="mailto:contact@betterinsights.in"
-                className="contact__way-value !text-white hover:!text-[#CBFC6B] transition-colors"
+                className="contact__way-value !text-white transition-colors"
                 style={{ color: "#FFFFFF" }}
               >
                 contact@betterinsights.in
@@ -90,7 +90,7 @@ export function ContactWays() {
             href="https://api.whatsapp.com/send?phone=919509996730"
             target="_blank"
             rel="noopener noreferrer"
-            className="contact-card p-6 bg-[#141518] rounded-[1.75rem] border border-white/10 flex items-center justify-between group shadow-sm hover:border-[#CBFC6B]/40 hover:bg-[#18191D] transition-all duration-300"
+            className="contact-card p-6 bg-[#141518] rounded-[1.75rem] border border-white/10 flex items-center justify-between group shadow-sm hover:bg-[#18191D] transition-all duration-300"
           >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#CBFC6B]/15 text-[#CBFC6B] flex items-center justify-center shrink-0">
@@ -98,10 +98,10 @@ export function ContactWays() {
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block">Instant Chat</span>
-                <span className="text-sm font-semibold text-white group-hover:text-[#CBFC6B] transition-colors">WhatsApp Us Directly</span>
+                <span className="text-sm font-semibold text-white transition-colors">WhatsApp Us Directly</span>
               </div>
             </div>
-            <span className="text-xs font-mono text-neutral-400 group-hover:text-[#CBFC6B] group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <span className="text-xs font-mono text-neutral-400 group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
 
           {/* Full Registered Address Details */}

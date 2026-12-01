@@ -333,7 +333,7 @@ export function TeamSlider({
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${member.name} on LinkedIn`}
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-[#CBFC6B] text-white hover:text-[#0D0D0D] backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-md group/in"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-md group/in"
                       >
                         <span className="font-bold text-[11px] font-sans">in</span>
                       </a>

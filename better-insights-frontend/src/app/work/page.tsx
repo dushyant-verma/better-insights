@@ -5,7 +5,7 @@ import { PortfolioCTA } from "@/components/portfolio/PortfolioCTA";
 
 export default function WorkPage() {
   return (
-    <main className="min-h-screen bg-[#FAF5F0]">
+    <main className="min-h-screen bg-[#0D0D0F] text-white">
       {/* 1. Our Work Hero Section */}
       <PortfolioHero />
 
