@@ -55,20 +55,20 @@ const SYNERGIES = [
 
 export function ServicesSynergy() {
   return (
-    <section className="py-24 sm:py-32 bg-[#FAF5F0] border-b border-black/10 select-none">
+    <section className="py-24 sm:py-32 bg-[#1A1B1E] text-white border-t border-white/10 select-none [font-family:'Host_Grotesk',sans-serif]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white border border-black/10 text-[#1B1411]">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#0F0F10] text-neutral-200">
               <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
               Ecosystem synergy
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold sm:font-bold tracking-[-0.03em] text-[#1B1411] leading-tight [font-family:'Host_Grotesk',sans-serif]">
+          <h2 className="text-3xl sm:text-5xl font-semibold sm:font-bold tracking-[-0.03em] text-white leading-tight [font-family:'Host_Grotesk',sans-serif]">
             How our services work together.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#1B1411]/70 font-normal leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-neutral-400 font-light leading-relaxed">
             Our capabilities are intentionally modular yet deeply interconnected. When combined, they multiply
             operational efficiency, streamline customer touchpoints, and compound business velocity.
           </p>
@@ -83,42 +83,43 @@ export function ServicesSynergy() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-[1.75rem] border border-black/10 p-8 sm:p-10 flex flex-col justify-between transition-all hover:shadow-md"
+                className="bg-[#0F0F10] rounded-[1.75rem] p-8 sm:p-10 flex flex-col justify-between transition-colors"
               >
                 <div>
                   {/* Visual Node Connection Bar */}
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FAF5F0] border border-black/10 text-[#1B1411]">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1B1E] text-neutral-200">
                       <FromIcon className="w-3.5 h-3.5 text-[#CBFC6B]" />
                       {syn.from}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-[#1B1411]/40" />
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FAF5F0] border border-black/10 text-[#1B1411]">
+                    <ArrowRight className="w-4 h-4 text-neutral-500" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1B1E] text-neutral-200">
                       <ToIcon className="w-3.5 h-3.5 text-[#CBFC6B]" />
                       {syn.to}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1B1411] mb-3 [font-family:'Host_Grotesk',sans-serif]">
+                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-3 [font-family:'Host_Grotesk',sans-serif]">
                     {syn.title}
                   </h3>
 
-                  <p className="text-sm text-[#1B1411]/70 leading-relaxed font-normal mb-6">
+                  <p className="text-sm text-neutral-400 leading-relaxed font-light mb-6">
                     {syn.description}
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-black/10">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1B1411]/50 block mb-2">
+                <div className="pt-6 border-t border-white/10">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 block mb-2">
                     Compounding benefits:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {syn.benefits.map((b) => (
                       <span
                         key={b}
-                        className="text-xs px-2.5 py-1 rounded-md bg-[#FAF5F0] border border-black/5 text-[#1B1411]/80 font-medium"
+                        className="text-xs px-2.5 py-1 rounded-md bg-[#1A1B1E] text-neutral-300 font-normal"
                       >
-                        ✓ {b}
+                        <span className="text-[#CBFC6B] mr-1">✓</span>
+                        {b}
                       </span>
                     ))}
                   </div>

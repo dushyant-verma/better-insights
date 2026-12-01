@@ -6,10 +6,11 @@ import { ServicesSynergy } from "@/components/services/ServicesSynergy";
 import { ServicesWork } from "@/components/services/ServicesWork";
 import { ServicesFaq } from "@/components/services/ServicesFaq";
 import { ServicesCTA } from "@/components/services/ServicesCTA";
+import { ServicesRevealMain } from "@/components/services/ServicesRevealMain";
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <ServicesRevealMain className="min-h-screen bg-[#0F0F10] text-white [font-family:'Host_Grotesk',sans-serif]">
       {/* Section 1: Hero */}
       <ServicesHero />
 
@@ -23,13 +24,13 @@ export default function ServicesPage() {
       <ServicesSynergy />
 
       {/* Section 5: Relevant Work */}
-      <ServicesWork />
+      <ServicesWork theme="dark" />
 
       {/* Section 6: Frequently Asked Questions */}
-      <ServicesFaq />
+      <ServicesFaq theme="dark" />
 
       {/* Section 7: Closing CTA */}
-      <ServicesCTA />
-    </main>
+      <ServicesCTA theme="dark" />
+    </ServicesRevealMain>
   );
 }
