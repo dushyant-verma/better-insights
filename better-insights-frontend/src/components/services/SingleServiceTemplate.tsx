@@ -243,8 +243,9 @@ export function SingleServiceTemplate({ service, posts }: SingleServiceTemplateP
 
       {/* ===================================================================
           SECTION 9: CLIENT VIDEO TESTIMONIALS GALLERY (4-COLUMN PORTRAIT)
+          Temporarily hidden on Single Service pages; component & data preserved.
           =================================================================== */}
-      <ServiceVideoTestimonialsSection />
+      {/* <ServiceVideoTestimonialsSection /> */}
 
       {/* ===================================================================
           SECTION 10: CLIENT LOGO SHOWCASE & FLOATING MARQUEE
