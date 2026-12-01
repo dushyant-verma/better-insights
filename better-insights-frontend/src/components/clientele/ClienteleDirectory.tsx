@@ -40,24 +40,24 @@ export function ClienteleDirectory() {
   }, []);
 
   return (
-    <section id="clientele-directory" className="py-20 sm:py-28 bg-[#FAF5F0] select-none scroll-mt-20">
+    <section id="clientele-directory" className="py-20 sm:py-28 bg-[#0F0F10] text-white select-none scroll-mt-20 [font-family:'Host_Grotesk',sans-serif]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white border border-black/10 text-[#1B1411]">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#1A1B1E] text-neutral-200">
                 <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
                 Directory &amp; ecosystem
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1B1411] leading-tight [font-family:'Host_Grotesk',sans-serif]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white leading-tight [font-family:'Host_Grotesk',sans-serif]">
               Organizations we partner with
             </h2>
           </div>
 
-          <div className="text-xs font-semibold text-[#1B1411]/70 bg-white px-4 py-2 rounded-full border border-black/10 self-start md:self-auto shadow-2xs">
+          <div className="text-xs font-semibold text-neutral-300 bg-[#1A1B1E] px-4 py-2 rounded-full self-start md:self-auto">
             Displaying {filteredClients.length} verified partners
           </div>
         </div>
@@ -79,15 +79,15 @@ export function ClienteleDirectory() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedFilter(industry)}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border whitespace-nowrap transition-all ${
+                className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full whitespace-nowrap transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[#1B1411] text-white border-[#1B1411] shadow-xs"
-                    : "bg-white text-[#1B1411]/70 border-black/10 hover:border-black/30 hover:text-[#1B1411] shadow-2xs"
+                    ? "bg-[#CBFC6B] text-[#111113]"
+                    : "bg-[#1A1B1E] text-neutral-300 hover:text-white hover:bg-[#232529]"
                 }`}
               >
                 <span>{industry}</span>
-                <span className={`ml-2 text-[10px] font-mono px-2 py-0.5 rounded-full ${
-                  isActive ? "bg-white/20 text-white" : "bg-[#FAF5F0] text-[#1B1411]/70"
+                <span className={`ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                  isActive ? "bg-[#111113]/15 text-[#111113]" : "bg-[#0F0F10] text-neutral-400"
                 }`}>
                   {count}
                 </span>
@@ -102,17 +102,17 @@ export function ClienteleDirectory() {
             return (
               <div
                 key={client.name}
-                className="bg-white rounded-[1.5rem] border border-black/10 p-6 flex flex-col justify-between shadow-2xs hover:shadow-lg transition-all group"
+                className="bg-[#1A1B1E] rounded-[1.5rem] p-6 flex flex-col justify-between transition-colors group"
               >
                 <div>
                   {/* Logo Container */}
-                  <div className="h-20 w-full relative mb-5 flex items-center justify-center p-2 rounded-xl bg-[#FAF5F0]">
-                    <div className="relative w-full h-12 grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+                  <div className="h-20 w-full relative mb-5 flex items-center justify-center p-2 rounded-xl bg-[#0F0F10]">
+                    <div className="relative w-full h-12 opacity-80 group-hover:opacity-100 transition-opacity">
                       <Image
                         src={client.logo}
                         alt={`${client.name} Logo`}
                         fill
-                        className="object-contain"
+                        className="object-contain brightness-0 invert"
                         sizes="(max-width: 640px) 100vw, 240px"
                       />
                     </div>
@@ -120,39 +120,39 @@ export function ClienteleDirectory() {
 
                   {/* Header info */}
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-[#1B1411]/50">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">
                       {client.industry}
                     </span>
                     {client.caseStudySlug && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#CBFC6B]/15 text-[#1B1411] text-[9px] font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-full bg-[#CBFC6B]/15 text-[#CBFC6B] text-[9px] font-bold uppercase tracking-wider">
                         Case study
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-base font-semibold tracking-tight text-[#1B1411] transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                  <h3 className="text-base font-semibold tracking-tight text-white transition-colors [font-family:'Host_Grotesk',sans-serif]">
                     {client.name}
                   </h3>
 
                   {client.description && (
-                    <p className="mt-2 text-xs text-[#1B1411]/65 leading-relaxed font-normal line-clamp-2">
+                    <p className="mt-2 text-xs text-neutral-400 leading-relaxed font-light line-clamp-2">
                       {client.description}
                     </p>
                   )}
                 </div>
 
                 {/* Card Action Link */}
-                <div className="mt-5 pt-3 border-t border-black/5">
+                <div className="mt-5 pt-3 border-t border-white/10">
                   {client.caseStudySlug ? (
                     <Link
                       href={`/work/${client.caseStudySlug}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1B1411] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CBFC6B] hover:text-white transition-colors"
                     >
                       <span>Read case study</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   ) : (
-                    <span className="text-[11px] font-medium text-[#1B1411]/40 uppercase tracking-wider">
+                    <span className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
                       Collaborative partner
                     </span>
                   )}

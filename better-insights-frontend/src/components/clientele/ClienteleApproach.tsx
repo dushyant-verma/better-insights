@@ -30,21 +30,21 @@ const PARTNERSHIP_STEPS = [
 
 export function ClienteleApproach() {
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/10 select-none">
+    <section className="py-20 sm:py-28 bg-[#0F0F10] text-white border-t border-white/10 select-none [font-family:'Host_Grotesk',sans-serif]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
           <div className="inline-flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white border border-black/10 text-[#1B1411]">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#1A1B1E] text-neutral-200">
               <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
               Collaboration model
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1B1411] leading-tight [font-family:'Host_Grotesk',sans-serif]">
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white leading-tight [font-family:'Host_Grotesk',sans-serif]">
             Our approach to client partnerships
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#1B1411]/70 leading-relaxed font-normal">
+          <p className="mt-4 text-sm sm:text-base text-neutral-400 leading-relaxed font-light">
             We work as an extension of your internal leadership, combining strategic clarity, technical rigor, and honest collaboration at every phase.
           </p>
         </div>
@@ -56,28 +56,28 @@ export function ClienteleApproach() {
             return (
               <div
                 key={item.step}
-                className="bg-white rounded-[1.75rem] p-8 border border-black/10 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
+                className="bg-[#1A1B1E] rounded-[1.75rem] p-8 flex flex-col justify-between transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-2xl font-mono font-bold text-[#1B1411]/30">
+                    <span className="text-2xl font-bold text-neutral-600 [font-family:'Host_Grotesk',sans-serif]">
                       {item.step}
                     </span>
-                    <div className="w-10 h-10 rounded-full bg-[#FAF5F0] flex items-center justify-center text-[#1B1411]">
+                    <div className="w-10 h-10 rounded-full bg-[#CBFC6B] text-[#111113] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-semibold tracking-tight text-[#1B1411] mb-3 [font-family:'Host_Grotesk',sans-serif]">
+                  <h3 className="text-lg font-semibold tracking-tight text-white mb-3 [font-family:'Host_Grotesk',sans-serif]">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#1B1411]/70 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-black/5 text-[10px] font-semibold uppercase tracking-wider text-[#CBFC6B]">
+                <div className="mt-8 pt-4 border-t border-white/10 text-[10px] font-semibold uppercase tracking-wider text-[#CBFC6B]">
                   Shared ownership
                 </div>
               </div>

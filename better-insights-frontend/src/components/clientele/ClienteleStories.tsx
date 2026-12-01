@@ -70,22 +70,22 @@ const FEATURED_STORIES = [
 
 export function ClienteleStories() {
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/10 select-none">
+    <section className="py-20 sm:py-28 bg-[#1A1B1E] text-white border-t border-white/10 select-none [font-family:'Host_Grotesk',sans-serif]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-white border border-black/10 text-[#1B1411]">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-[#0F0F10] text-neutral-200">
                 <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
                 Collaborations in action
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1B1411] leading-tight [font-family:'Host_Grotesk',sans-serif]">
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white leading-tight [font-family:'Host_Grotesk',sans-serif]">
               Selected client stories
             </h2>
-            <p className="text-sm sm:text-base text-[#1B1411]/70 mt-2 max-w-xl font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl font-light leading-relaxed">
               Discover how we partner with organizations across industries to solve critical challenges and engineer scalable digital products.
             </p>
           </div>
@@ -93,7 +93,7 @@ export function ClienteleStories() {
           <BlobButton
             href="/work"
             size="md"
-            variant="dark"
+            variant="primary"
             icon="arrow-up-right"
           >
             Explore all case studies
@@ -105,36 +105,36 @@ export function ClienteleStories() {
           {FEATURED_STORIES.map((story) => (
             <div
               key={story.slug}
-              className="bg-white rounded-[1.75rem] p-8 border border-black/10 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all group"
+              className="bg-[#0F0F10] rounded-[1.75rem] p-8 flex flex-col justify-between transition-colors group"
             >
               <div>
                 {/* Header row: logo & metric */}
                 <div className="flex items-start justify-between gap-4 mb-6">
-                  <div className="h-12 w-28 relative grayscale group-hover:grayscale-0 opacity-80 group-hover:opacity-100 transition-all">
+                  <div className="h-12 w-28 relative opacity-85 group-hover:opacity-100 transition-opacity">
                     <Image
                       src={story.logo}
                       alt={`${story.client} Logo`}
                       fill
-                      className="object-contain object-left"
+                      className="object-contain object-left brightness-0 invert"
                       sizes="120px"
                     />
                   </div>
 
-                  <div className="px-3.5 py-1.5 bg-[#FAF5F0] border border-black/5 text-[#1B1411] rounded-xl shadow-2xs text-right shrink-0">
-                    <div className="text-xs font-bold text-[#1B1411]">{story.metric}</div>
-                    <div className="text-[10px] text-[#1B1411]/60 font-semibold uppercase">{story.metricLabel}</div>
+                  <div className="px-3.5 py-1.5 bg-[#1A1B1E] text-white rounded-xl text-right shrink-0">
+                    <div className="text-xs font-bold text-[#CBFC6B]">{story.metric}</div>
+                    <div className="text-[10px] text-neutral-400 font-semibold uppercase">{story.metricLabel}</div>
                   </div>
                 </div>
 
-                <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1B1411]/50 block mb-1">
+                <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400 block mb-1">
                   {story.industry}
                 </span>
 
-                <h3 className="text-xl font-semibold tracking-tight text-[#1B1411] leading-snug transition-colors [font-family:'Host_Grotesk',sans-serif]">
+                <h3 className="text-xl font-semibold tracking-tight text-white leading-snug transition-colors [font-family:'Host_Grotesk',sans-serif]">
                   {story.client}
                 </h3>
 
-                <p className="mt-3 text-xs sm:text-sm text-[#1B1411]/70 leading-relaxed font-normal">
+                <p className="mt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
                   {story.summary}
                 </p>
 
@@ -143,7 +143,7 @@ export function ClienteleStories() {
                   {story.services.map((svc) => (
                     <span
                       key={svc}
-                      className="px-2.5 py-1 bg-[#FAF5F0] rounded-full text-[10px] font-medium text-[#1B1411]/75 border border-black/5"
+                      className="px-2.5 py-1 bg-[#1A1B1E] rounded-full text-[10px] font-medium text-neutral-300"
                     >
                       {svc}
                     </span>
@@ -152,13 +152,13 @@ export function ClienteleStories() {
               </div>
 
               {/* Action Link */}
-              <div className="mt-8 pt-4 border-t border-black/5">
+              <div className="mt-8 pt-4 border-t border-white/10">
                 <Link
                   href={`/work/${story.slug}`}
-                  className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#1B1411] transition-colors"
+                  className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white hover:text-[#CBFC6B] transition-colors"
                 >
                   <span>Read the case study</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-4 h-4 text-[#CBFC6B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
               </div>
             </div>

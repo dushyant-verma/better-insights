@@ -5,10 +5,11 @@ import { ClienteleDirectory } from "@/components/clientele/ClienteleDirectory";
 import { ClienteleStories } from "@/components/clientele/ClienteleStories";
 import { ClienteleApproach } from "@/components/clientele/ClienteleApproach";
 import { ClienteleCTA } from "@/components/clientele/ClienteleCTA";
+import "@/styles/clientele.css";
 
 export default function OurClientelePage() {
   return (
-    <main className="min-h-screen bg-[#FAF5F0]">
+    <main className="min-h-screen bg-[#0F0F10] text-white [font-family:'Host_Grotesk',sans-serif]">
       {/* 1. Hero Section */}
       <ClienteleHero />
 

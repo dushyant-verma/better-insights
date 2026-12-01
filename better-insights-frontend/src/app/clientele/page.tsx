@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function ClientelePage() {
   return (
-    <main className="min-h-screen bg-[#FAF5F0]">
+    <main className="min-h-screen bg-[#0F0F10] text-white [font-family:'Host_Grotesk',sans-serif]">
       <ClienteleHero />
       <ClienteleMarquee />
       <ClienteleDirectory />

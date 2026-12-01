@@ -5,18 +5,18 @@ import { ArrowUpRight, MessageSquare, Briefcase } from "lucide-react";
 
 export function ClienteleCTA() {
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF5F0] border-t border-black/10 select-none">
+    <section className="py-20 sm:py-28 bg-[#1A1B1E] text-white border-t border-white/10 select-none [font-family:'Host_Grotesk',sans-serif]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#141518] text-white rounded-[1.75rem] sm:rounded-[2rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden border border-white/10 shadow-2xl text-center">
+        <div className="bg-[#0F0F10] text-white rounded-[1.75rem] sm:rounded-[2rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden text-center">
           
           {/* Ambient Depth Accent */}
           <div
-            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.08] blur-[140px] rounded-full pointer-events-none"
+            className="absolute -top-32 right-1/4 w-[600px] h-[400px] bg-[#CBFC6B]/[0.06] blur-[140px] rounded-full pointer-events-none"
             aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-semibold tracking-wide border border-white/15">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1B1E] text-neutral-200 text-xs font-semibold tracking-wide">
               <span className="w-2 h-2 rounded-full bg-[#CBFC6B]" />
               <span>Initiate dialogue</span>
             </span>
@@ -25,7 +25,7 @@ export function ClienteleCTA() {
               Let&apos;s create something valuable together.
             </h2>
 
-            <p className="text-sm sm:text-base text-white/75 font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
               Have a project or business challenge in mind? Let&apos;s explore how the right combination of strategy, creativity, and technology can help.
             </p>
 
@@ -38,13 +38,14 @@ export function ClienteleCTA() {
                 Start a conversation
               </BlobButton>
 
-              <Link
+              <BlobButton
                 href="/work"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-sm font-medium rounded-full transition-all"
+                size="md"
+                variant="dark"
+                icon="arrow-up-right"
               >
-                <Briefcase className="w-4 h-4 text-white/70" />
-                <span>Explore our work</span>
-              </Link>
+                Explore our work
+              </BlobButton>
             </div>
           </div>
 
