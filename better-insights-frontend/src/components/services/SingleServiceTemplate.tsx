@@ -21,7 +21,8 @@ import { ServiceApproachShowcaseSection } from "@/components/services/ServiceApp
 import { ServiceProcessShowcaseSection } from "@/components/services/ServiceProcessShowcaseSection";
 import { ServiceTechShowcase } from "@/components/services/ServiceTechShowcase";
 import { ServiceCapabilitiesVideoSection } from "@/components/services/ServiceCapabilitiesVideoSection";
-import { ServiceVideoTestimonialsSection } from "@/components/services/ServiceVideoTestimonialsSection";
+// Temporarily hidden on Single Service pages; preserved for future restoration
+// import { ServiceVideoTestimonialsSection } from "@/components/services/ServiceVideoTestimonialsSection";
 import { ServiceClientLogoMarquee } from "@/components/services/ServiceClientLogoMarquee";
 import { ServiceTextTestimonialsSlider } from "@/components/services/ServiceTextTestimonialsSlider";
 import { openMarketingPlanModal } from "@/components/forms/LeadModal";

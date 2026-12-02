@@ -37,7 +37,15 @@ export async function POST(req: NextRequest) {
         { status: 429 }
       );
     }
-    const formData = await req.formData();
+    let formData: FormData;
+    try {
+      formData = await req.formData();
+    } catch {
+      return NextResponse.json(
+        { success: false, message: "Invalid form data submission." },
+        { status: 400 }
+      );
+    }
     const honeypot = formData.get("bi_hp_career") as string;
     if (honeypot) {
       // Bot detected via honeypot

@@ -1501,7 +1501,7 @@ export function MergedHomepage() {
               <figure className="shot shot--tall"><img src="/BI Photos/Office BI/20250716_175936_resized.webp" width={400} height={533} alt="Better Insights team member portrait" loading="lazy" /></figure>
               <figure className="shot shot--tall"><img src="/BI Photos/BI team photo webp/Copy of IMG_0089.webp" width={400} height={533} alt="Better Insights team workspace" loading="lazy" /></figure>
               <figure className="shot shot--wide"><img src="/BI Photos/Office BI/20250716_175920_resized.webp" width={690} height={460} alt="Better Insights office workstation" loading="lazy" /></figure>
-              <figure className="shot shot--wide"><img src="/BI Photos/BI team photo webp/Copy of DSC00505.webp " width={690} height={460} alt="Better Insights office entrance" loading="lazy" /></figure>
+              <figure className="shot shot--wide"><img src="/BI Photos/BI team photo webp/Copy of DSC00505.webp" width={690} height={460} alt="Better Insights office entrance" loading="lazy" /></figure>
               <div className="studio__roles">
                 <h3 className="m-text-7" data-8b-motion="rise">Open roles<span className="m-dot" aria-hidden="true"></span></h3>
                 <ul>

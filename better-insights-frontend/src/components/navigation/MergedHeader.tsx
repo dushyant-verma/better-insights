@@ -96,7 +96,7 @@ export function MergedHeader() {
   const hoverTimerRef = useRef<NodeJS.Timeout | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
 
-  const isHomeActive = pathname === "/" || pathname === "/home-2" || pathname === "/home-redesign-1";
+  const isHomeActive = pathname === "/";
   const isServicesActive = pathname?.startsWith("/services");
   const isWorkActive = pathname?.startsWith("/work");
   const isAboutActive =
