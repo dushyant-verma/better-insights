@@ -2361,8 +2361,8 @@
     color: var(--color-6);
   }
 
-  #journal .story__meta span {
-    color: var(--color-3);
+  .home-2-scope #journal .story__meta span {
+    color: #000000;
   }
 
   #journal .story__text {
