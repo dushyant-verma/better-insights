@@ -6,6 +6,9 @@ import "@/styles/homepage-v2.css";
 import { MergedHeader } from "@/components/navigation/MergedHeader";
 import { Footer } from "@/components/layout/Footer";
 import { BlobButton } from "@/components/ui/BlobButton";
+import { WPPost } from "@/types/wordpress";
+import { resolvePostImageUrl } from "@/lib/wordpress/images";
+import { ServiceClientLogoMarquee } from "@/components/services/ServiceClientLogoMarquee";
 
 const HERO_ROTATING_WORDS = ["leads.", "rankings.", "websites.", "brands.", "ROI."];
 
@@ -17,7 +20,20 @@ const GROWTH_PLAN_SERVICES = [
   "Brand, Content & Video",
 ];
 
-export function HomepageV2() {
+function stripHtmlAndDecode(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#8217;|&rsquo;/g, "'")
+    .replace(/&#8216;|&lsquo;/g, "'")
+    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"')
+    .replace(/&#8211;|&ndash;/g, "–")
+    .replace(/&#8212;|&mdash;/g, "—")
+    .replace(/&nbsp;/g, " ")
+    .trim();
+}
+
+export function HomepageV2({ posts = [] }: { posts?: WPPost[] }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [heroWordIndex, setHeroWordIndex] = useState(0);
   const [isWordSwapping, setIsWordSwapping] = useState(false);
@@ -166,6 +182,33 @@ export function HomepageV2() {
     const contexts: any[] = [];
     const observers: IntersectionObserver[] = [];
     const refreshInitHandlers: (() => void)[] = [];
+
+    // Reveal .mbs-reveal elements (e.g. ServiceClientLogoMarquee intro text)
+    const mbsTargets = Array.from(
+      containerRef.current?.querySelectorAll<HTMLElement>(".mbs-reveal") ?? []
+    );
+    if (mbsTargets.length > 0) {
+      if (
+        typeof IntersectionObserver === "undefined" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        mbsTargets.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const mbsObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                mbsObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+        );
+        mbsTargets.forEach((el) => mbsObserver.observe(el));
+        observers.push(mbsObserver);
+      }
+    }
 
     const startAnimations = async () => {
       // Wait for libraries to be available on window
@@ -877,15 +920,7 @@ export function HomepageV2() {
           }
         });
 
-        // Interactive control handlers
-        const toggleBtns = root.querySelectorAll(".tune__toggle");
-        toggleBtns.forEach(btn => {
-          const handleToggle = () => {
-            const checked = btn.getAttribute("aria-checked") === "true";
-            btn.setAttribute("aria-checked", (!checked).toString());
-          };
-          btn.addEventListener("click", handleToggle);
-        });
+        // Interactive control handlers (toggles are controlled by React state)
 
         const seg = root.querySelector('[data-ctl="contrast"]');
         if (seg && stage && pill) {
@@ -1399,15 +1434,7 @@ export function HomepageV2() {
                   </Link>
                 </div>
                 <Link href="/services/digital-growth" className="service__media" data-8b-motion="iris" aria-label="Performance Marketing">
-                  <div className="v2-service-visual">
-                    <div className="v2-service-visual__bars" aria-hidden="true">
-                      <span className="v2-service-visual__bar" style={{ height: "45%" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "65%", animationDelay: "0.3s" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "80%", animationDelay: "0.6s" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "100%", animationDelay: "0.9s" }} />
-                    </div>
-                    <img src="/images/photo-1552664730-d307ca884978.jpg" width={640} height={360} alt="Performance Marketing" loading="lazy" style={{ borderRadius: "0.85rem", objectFit: "cover", height: "160px", width: "100%" }} />
-                  </div>
+                  <img src="/images/photo-1552664730-d307ca884978.jpg" width={640} height={360} alt="Performance Marketing" loading="lazy" style={{ objectFit: "cover", width: "100%", height: "100%", display: "block" }} />
                 </Link>
                 <span className="service__shade" aria-hidden="true"></span>
               </li>
@@ -1425,15 +1452,7 @@ export function HomepageV2() {
                   </Link>
                 </div>
                 <Link href="/services/digital-growth" className="service__media" data-8b-motion="iris" aria-label="SEO and AI Search">
-                  <div className="v2-service-visual">
-                    <div className="v2-service-visual__bars" aria-hidden="true">
-                      <span className="v2-service-visual__bar" style={{ height: "50%" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "72%", animationDelay: "0.25s" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "90%", animationDelay: "0.5s" }} />
-                      <span className="v2-service-visual__bar" style={{ height: "96%", animationDelay: "0.75s" }} />
-                    </div>
-                    <img src="/images/photo-1553877522-43269d4ea984.jpg" width={640} height={360} alt="SEO and AI Search" loading="lazy" style={{ borderRadius: "0.85rem", objectFit: "cover", height: "160px", width: "100%" }} />
-                  </div>
+                  <img src="/images/photo-1553877522-43269d4ea984.jpg" width={640} height={360} alt="SEO and AI Search" loading="lazy" style={{ objectFit: "cover", width: "100%", height: "100%", display: "block" }} />
                 </Link>
                 <span className="service__shade" aria-hidden="true"></span>
               </li>
@@ -1451,9 +1470,7 @@ export function HomepageV2() {
                   </Link>
                 </div>
                 <Link href="/services/website-development" className="service__media" data-8b-motion="iris" aria-label="Websites and Landing Pages">
-                  <div className="v2-service-visual">
-                    <img src="/images/photo-1531403009284-440f080d1e12.jpg" width={640} height={420} alt="Websites and Landing Pages" loading="lazy" style={{ borderRadius: "0.85rem", objectFit: "cover", height: "220px", width: "100%" }} />
-                  </div>
+                  <img src="/images/photo-1531403009284-440f080d1e12.jpg" width={640} height={420} alt="Websites and Landing Pages" loading="lazy" style={{ objectFit: "cover", width: "100%", height: "100%", display: "block" }} />
                 </Link>
                 <span className="service__shade" aria-hidden="true"></span>
               </li>
@@ -1471,9 +1488,7 @@ export function HomepageV2() {
                   </Link>
                 </div>
                 <Link href="/services/crm-integrations" className="service__media" data-8b-motion="iris" aria-label="CRM and Automation">
-                  <div className="v2-service-visual">
-                    <img src="/images/photo-1515187029135-18ee286d815b.jpg" width={640} height={420} alt="CRM and Automation" loading="lazy" style={{ borderRadius: "0.85rem", objectFit: "cover", height: "220px", width: "100%" }} />
-                  </div>
+                  <img src="/images/photo-1515187029135-18ee286d815b.jpg" width={640} height={420} alt="CRM and Automation" loading="lazy" style={{ objectFit: "cover", width: "100%", height: "100%", display: "block" }} />
                 </Link>
                 <span className="service__shade" aria-hidden="true"></span>
               </li>
@@ -1491,9 +1506,7 @@ export function HomepageV2() {
                   </Link>
                 </div>
                 <Link href="/services/digital-transformation" className="service__media" data-8b-motion="iris" aria-label="Brand Content and Video">
-                  <div className="v2-service-visual">
-                    <img src="/images/hero-marketing-team.jpg" width={640} height={420} alt="Brand, Content and Video" loading="lazy" style={{ borderRadius: "0.85rem", objectFit: "cover", height: "220px", width: "100%" }} />
-                  </div>
+                  <img src="/images/hero-marketing-team.jpg" width={640} height={420} alt="Brand, Content and Video" loading="lazy" style={{ objectFit: "cover", width: "100%", height: "100%", display: "block" }} />
                 </Link>
                 <span className="service__shade" aria-hidden="true"></span>
               </li>
@@ -1505,77 +1518,121 @@ export function HomepageV2() {
         {/* 6. BUILD YOUR GROWTH PLAN + 7. WORKING WITH US + 8. RESULTS BY CHANNEL */}
         {/* =================================================================== */}
         <div className="home-3-scope">
-          {/* #6 Build Your Growth Plan */}
+          {/* #6 Build Your Growth Plan (Exact structure of main homepage .tune section) */}
           <section className="tune" id="tune" data-8b-section="caption-styles" aria-labelledby="tune-title">
             <div className="tune__sheet m-band-2" aria-hidden="true"></div>
             <div className="tune__inner l-wrap">
               <div className="tune__stage">
-                <p className="tune__meta m-text-6"><span><i aria-hidden="true"></i>Live preview</span><span>Selected: {selectedServices.length} services</span></p>
+                <p className="tune__meta m-text-6"><span><i aria-hidden="true"></i>Live preview</span><span>Strategy &middot; Performance &middot; ROI</span></p>
                 <p className="tune__sample m-text-2"><span className="tune__line" style={{ "--len": 16 } as React.CSSProperties}>Better Marketing,</span> <span className="tune__line" style={{ "--len": 10 } as React.CSSProperties}>Better ROI.</span></p>
               </div>
               <div className="tune__body">
                 <div className="tune__head">
                   <h2 className="m-text-3" id="tune-title" data-8b-motion="captionIn">Build your growth plan.</h2>
                   <p className="m-text-4">Switch on what you need. We&apos;ll shape the plan around it.</p>
+                  <div style={{ marginTop: "1.5rem" }}>
+                    <BlobButton onClick={handleGetMyPlan} size="md" icon="arrow-up-right">
+                      Get my plan
+                    </BlobButton>
+                  </div>
                 </div>
-
-                {/* Interactive Service Picker */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginBottom: "1.75rem" }} role="group" aria-label="Select services for your growth plan">
-                  {GROWTH_PLAN_SERVICES.map((svc) => {
-                    const active = selectedServices.includes(svc);
-                    return (
-                      <button
-                        key={svc}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => togglePlanService(svc)}
-                        className="v2-tune-chip"
-                      >
-                        <span>{active ? "✓" : "+"}</span>
-                        <span>{svc}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
                 <ul className="tune__settings">
+                  {/* Row 1: Performance Marketing */}
                   <li className="tune__row">
-                    <h3 className="m-text-5">Ad Spend Priority</h3>
-                    <p className="m-text-8">Dial in your focus across Google Search, Meta, and LinkedIn campaigns.</p>
-                    <div className="tune__ctl tune__slider" data-ctl="size" role="slider" tabIndex={0} aria-label="Ad spend allocation slider" aria-valuemin={0} aria-valuemax={100} aria-valuenow={75} aria-valuetext="75%">
+                    <h3 className="m-text-5">Performance Marketing</h3>
+                    <p className="m-text-8">Google and Meta ads built around leads you can close, not just clicks.</p>
+                    <div
+                      className="tune__ctl tune__slider"
+                      data-ctl="size"
+                      role="slider"
+                      tabIndex={0}
+                      aria-label="Performance marketing allocation slider"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={75}
+                      aria-valuetext="75% Allocation"
+                    >
                       <span className="tune__fill"></span>
                       <span className="tune__thumb"></span>
                     </div>
                   </li>
+
+                  {/* Row 2: SEO & AI Search */}
                   <li className="tune__row">
-                    <h3 className="m-text-5">SEO &amp; AI Search Depth</h3>
-                    <p className="m-text-8">Balance technical fixes, local Maps rankings, and content velocity.</p>
-                    <div className="tune__ctl tune__slider" data-ctl="weight" role="slider" tabIndex={0} aria-label="SEO priority slider" aria-valuemin={0} aria-valuemax={100} aria-valuenow={60} aria-valuetext="60%">
+                    <h3 className="m-text-5">SEO &amp; AI Search</h3>
+                    <p className="m-text-8">Get found on Google, Maps, and in answers from ChatGPT and Gemini.</p>
+                    <div
+                      className="tune__ctl tune__slider"
+                      data-ctl="weight"
+                      role="slider"
+                      tabIndex={0}
+                      aria-label="SEO & AI search priority slider"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={60}
+                      aria-valuetext="60% Optimization"
+                    >
                       <span className="tune__fill"></span>
                       <span className="tune__thumb"></span>
                     </div>
                   </li>
+
+                  {/* Row 3: Performance Analytics */}
                   <li className="tune__row">
-                    <h3 className="m-text-5">Preview Style</h3>
-                    <p className="m-text-8">Switch between light and dark preview surfaces.</p>
-                    <div className="tune__ctl tune__seg" data-ctl="contrast" role="radiogroup" aria-label="Preview contrast" tabIndex={0}>
-                      <b className="tune__pill"></b>
-                      <span role="radio" aria-checked="false" tabIndex={-1}>Light</span>
-                      <span role="radio" aria-checked="true" tabIndex={-1}>Dark</span>
-                    </div>
+                    <h3 className="m-text-5">Performance Analytics</h3>
+                    <p className="m-text-8">Track meaningful metrics, understand campaign performance, and make informed growth decisions.</p>
+                    <span className="tune__ctl tune__tag" aria-label="Key Performance Indicators">KPIs</span>
+                  </li>
+
+                  {/* Row 4: Brand, Content & Video */}
+                  <li className="tune__row">
+                    <h3 className="m-text-5">Brand, Content &amp; Video</h3>
+                    <p className="m-text-8">A brand people remember, and content that keeps it visible.</p>
+                    <button
+                      type="button"
+                      className="tune__ctl tune__toggle"
+                      role="switch"
+                      aria-checked={selectedServices.includes("Brand, Content & Video")}
+                      aria-label="Brand, Content & Video active"
+                      onClick={() => togglePlanService("Brand, Content & Video")}
+                    ></button>
+                  </li>
+
+                  {/* Row 5: CRM & Automation */}
+                  <li className="tune__row">
+                    <h3 className="m-text-5">CRM &amp; Automation</h3>
+                    <p className="m-text-8">Zoho and Salesforce set up so no lead slips through the cracks.</p>
+                    <span className="tune__ctl tune__tag" aria-label="Marketing automation active">Auto</span>
+                  </li>
+
+                  {/* Row 6: Audience Retargeting */}
+                  <li className="tune__row">
+                    <h3 className="m-text-5">Audience Retargeting</h3>
+                    <p className="m-text-8">Reconnect with interested visitors through relevant messaging across supported digital channels.</p>
+                    <button
+                      type="button"
+                      className="tune__ctl tune__toggle"
+                      role="switch"
+                      aria-checked={selectedServices.includes("Performance Marketing")}
+                      aria-label="Audience retargeting active"
+                      onClick={() => togglePlanService("Performance Marketing")}
+                    ></button>
+                  </li>
+
+                  {/* Row 7: Websites & Landing Pages */}
+                  <li className="tune__row">
+                    <h3 className="m-text-5">Websites &amp; Landing Pages</h3>
+                    <p className="m-text-8">Fast, clear websites that turn visitors into enquiries.</p>
+                    <button
+                      type="button"
+                      className="tune__ctl tune__toggle"
+                      role="switch"
+                      aria-checked={selectedServices.includes("Websites & Landing Pages")}
+                      aria-label="Websites & Landing Pages active"
+                      onClick={() => togglePlanService("Websites & Landing Pages")}
+                    ></button>
                   </li>
                 </ul>
-
-                <div className="v2-tune-cta">
-                  <p className="m-text-8" style={{ margin: 0, opacity: 0.78 }}>
-                    {selectedServices.length > 0
-                      ? `Plan includes: ${selectedServices.join(" · ")}`
-                      : "Toggle one or more services above to pre-fill your enquiry."}
-                  </p>
-                  <BlobButton onClick={handleGetMyPlan} size="md" icon="arrow-up-right">
-                    Get my plan
-                  </BlobButton>
-                </div>
               </div>
             </div>
           </section>
@@ -1735,7 +1792,7 @@ export function HomepageV2() {
               <h2 className="m-text-3 voices__title" id="voices-title" data-8b-motion="captionIn">What our clients say.</h2>
               <div className="voices__grid">
                 <figure className="voices__expert">
-                  <div className="voices__photo"><img src="/images/culture/photo-1551836022-d5d88e9218df.jpg" alt="Rishi Acharya" loading="lazy" /></div>
+                  <div className="voices__photo"><img src="/images/rishi-acharya-testimonial.webp" alt="Rishi Acharya" loading="lazy" /></div>
                   <blockquote className="voices__quote m-text-4" data-8b-motion="readAlong">
                     <p>&ldquo;Working with Better Insights gave us the technological foundation we needed to grow smoothly.&rdquo;</p>
                   </blockquote>
@@ -1750,15 +1807,22 @@ export function HomepageV2() {
                       <p className="voices__stars" aria-label="5 out of 5 stars">
                         {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
                       </p>
-                      <p className="m-text">&ldquo;Better Insights sharpened our digital presence with clear strategy and fast execution.&rdquo;</p>
-                      <p className="m-text-6">Eileen Brennan, Managing Director &middot; Stylebar Ireland</p>
+                      <p className="m-text">&ldquo;Their team streamlined our website and patient enquiry flow so our staff can respond much faster every day.&rdquo;</p>
+                      <p className="m-text-6">Operations Team &middot; Pooja Hospital</p>
                     </li>
                     <li className="m-card">
                       <p className="voices__stars" aria-label="5 out of 5 stars">
                         {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
                       </p>
-                      <p className="m-text">&ldquo;Their Google Ads management lowered our cost per enquiry while keeping lead quality high.&rdquo;</p>
-                      <p className="m-text-6">Ananya Khare, Principal Partner &middot; Khare Legal Chambers</p>
+                      <p className="m-text">&ldquo;Working with Better Insights made our digital reporting and patient communication feel seamless from the start.&rdquo;</p>
+                      <p className="m-text-6">Diagnostics Management &middot; GT Diagnostics</p>
+                    </li>
+                    <li className="m-card">
+                      <p className="voices__stars" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
+                      </p>
+                      <p className="m-text">&ldquo;They understood how students search for programs and built a clear, easy-to-use platform for our counselors.&rdquo;</p>
+                      <p className="m-text-6">Admissions Lead &middot; Course Proxy</p>
                     </li>
                   </ul>
                   <ul className="voices__col">
@@ -1766,8 +1830,22 @@ export function HomepageV2() {
                       <p className="voices__stars" aria-label="5 out of 5 stars">
                         {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
                       </p>
-                      <p className="m-text">&ldquo;Our website and CRM now work as one system, so our team responds within minutes.&rdquo;</p>
-                      <p className="m-text-6">Operations Team &middot; Pooja Hospital</p>
+                      <p className="m-text">&ldquo;Clear communication, practical execution, and a website experience that genuinely supports our academic team.&rdquo;</p>
+                      <p className="m-text-6">Rishi Acharya, Dean &middot; Veda Edu</p>
+                    </li>
+                    <li className="m-card">
+                      <p className="voices__stars" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
+                      </p>
+                      <p className="m-text">&ldquo;Better Insights brought structure and polish to our digital presence while keeping everything straightforward to manage.&rdquo;</p>
+                      <p className="m-text-6">Ananya Khare, Principal Partner &middot; Khare Legal Chambers</p>
+                    </li>
+                    <li className="m-card">
+                      <p className="voices__stars" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, i) => (<svg key={i} viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4l-4.2 2.4 1-4.6L1.3 6l4.7-.5z" /></svg>))}
+                      </p>
+                      <p className="m-text">&ldquo;Reliable engineering and fast turnaround whenever we needed updates ahead of major product launches.&rdquo;</p>
+                      <p className="m-text-6">Store Operations &middot; Sanction Store</p>
                     </li>
                   </ul>
                 </div>
@@ -1777,42 +1855,9 @@ export function HomepageV2() {
         </div>
 
         {/* =================================================================== */}
-        {/* 11. PARTNERS & CLIENTS (NEW slow marquee)                           */}
+        {/* 11. PARTNERS & CLIENTS (Existing double-animation blob marquee)     */}
         {/* =================================================================== */}
-        <section className="v2-partners" id="partners" aria-label="Certified partners and clients">
-          <p className="v2-partners__label">Certified partners and the brands we work with</p>
-          <div className="v2-partners__viewport">
-            <div className="v2-partners__track">
-              {[
-                { name: "The Ly", src: "/images/thely-logo.png" },
-                { name: "Pooja Hospital", src: "/images/Pooja-Hospital.webp" },
-                { name: "Course Proxy", src: "/images/courseproxy-logo.png.webp" },
-                { name: "Sanction Store", src: "/images/Sanction-Store-2.png.webp" },
-                { name: "Khare Legal Chambers", src: "/images/khare-legal-chambers-logo-1.png.webp" },
-                { name: "GT Diagnostics", src: "/images/gt-diagnostics-logo-e1747472463202.png.webp" },
-                { name: "Veda Edu", src: "/images/Veda-Edu-logo.png.webp" },
-                { name: "Voyya", src: "/images/Voyya.webp" },
-                { name: "The Ly", src: "/images/thely-logo.png" },
-                { name: "Pooja Hospital", src: "/images/Pooja-Hospital.webp" },
-                { name: "Course Proxy", src: "/images/courseproxy-logo.png.webp" },
-                { name: "Sanction Store", src: "/images/Sanction-Store-2.png.webp" },
-                { name: "Khare Legal Chambers", src: "/images/khare-legal-chambers-logo-1.png.webp" },
-                { name: "GT Diagnostics", src: "/images/gt-diagnostics-logo-e1747472463202.png.webp" },
-                { name: "Veda Edu", src: "/images/Veda-Edu-logo.png.webp" },
-                { name: "Voyya", src: "/images/Voyya.webp" },
-              ].map((item, idx) => (
-                <div key={`${item.name}-${idx}`} className="v2-partners__item" title={item.name}>
-                  <img
-                    src={item.src}
-                    alt={item.name}
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ServiceClientLogoMarquee />
 
         {/* =================================================================== */}
         {/* 12. INSIDE BETTER INSIGHTS (Fanned office photos, roles removed)    */}
@@ -1881,7 +1926,7 @@ export function HomepageV2() {
         </div>
 
         {/* =================================================================== */}
-        {/* 14. IDEAS & INSIGHTS (3 articles linking to own URLs)               */}
+        {/* 14. IDEAS & INSIGHTS (Original Insights blogs linking to own URLs)  */}
         {/* =================================================================== */}
         <div className="home-2-scope">
           <section id="journal" data-8b-section="journal" aria-labelledby="journal-title">
@@ -1894,50 +1939,70 @@ export function HomepageV2() {
             </div>
             <div className="journal__body">
               <div className="journal__frame">
-                <img src="/images/photo-1531403009284-440f080d1e12.jpg" width={690} height={863} alt="Conversion Rate Optimization" loading="lazy" className="journal__shot" />
-                <img src="/images/photo-1553877522-43269d4ea984.jpg" width={690} height={863} alt="Search Engine Optimization" loading="lazy" className="journal__shot" />
-                <img src="/images/photo-1552664730-d307ca884978.jpg" width={690} height={863} alt="Ad Campaigns" loading="lazy" className="journal__shot" />
+                {posts.slice(0, 3).map((post, idx) => {
+                  const rawImg = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+                  const imgSrc = resolvePostImageUrl(rawImg, "/images/blog02.webp");
+                  const titleText = stripHtmlAndDecode(post.title?.rendered || "Insight");
+                  return (
+                    <img
+                      key={post.id || idx}
+                      src={imgSrc}
+                      width={690}
+                      height={863}
+                      alt={titleText}
+                      loading="lazy"
+                      className="journal__shot"
+                    />
+                  );
+                })}
               </div>
               <ol className="journal__list">
-                <li className="story">
-                  <p className="m-text-6 story__meta"><span>Conversion</span> &middot; 4 min read</p>
-                  <h3 className="m-text-7">
-                    <Link href="/insights/conversion-rate-optimization" style={{ color: "inherit", textDecoration: "none" }}>
-                      Conversion Rate Optimization: Turning Existing Traffic Into More Enquiries
-                    </Link>
-                  </h3>
-                  <p className="m-text story__text">Why clear page structure, fast loading, and direct calls to action raise enquiry rates without raising ad spend.</p>
-                  <Link href="/insights/conversion-rate-optimization" className="m-link m-text-6" style={{ marginTop: "0.5rem", display: "inline-flex" }}>
-                    <span className="m-link__label">Read Article</span>
-                    <svg className="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
-                  </Link>
-                </li>
-                <li className="story">
-                  <p className="m-text-6 story__meta"><span>SEO</span> &middot; 5 min read</p>
-                  <h3 className="m-text-7">
-                    <Link href="/insights/search-engine-optimization" style={{ color: "inherit", textDecoration: "none" }}>
-                      Search Engine Optimization: Technical Fixes &amp; Content That Ranks
-                    </Link>
-                  </h3>
-                  <p className="m-text story__text">Practical search strategies that build local and organic visibility across Google and AI search.</p>
-                  <Link href="/insights/search-engine-optimization" className="m-link m-text-6" style={{ marginTop: "0.5rem", display: "inline-flex" }}>
-                    <span className="m-link__label">Read Article</span>
-                    <svg className="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
-                  </Link>
-                </li>
-                <li className="story">
-                  <p className="m-text-6 story__meta"><span>Ads</span> &middot; 3 min read</p>
-                  <h3 className="m-text-7">
-                    <Link href="/insights/ad-campaigns" style={{ color: "inherit", textDecoration: "none" }}>
-                      Ad Campaigns: Structuring Google &amp; Meta Ads Around Real Leads
-                    </Link>
-                  </h3>
-                  <p className="m-text story__text">How tight audience targeting and CRM tracking cut wasted spend and improve cost per acquisition.</p>
-                  <Link href="/insights/ad-campaigns" className="m-link m-text-6" style={{ marginTop: "0.5rem", display: "inline-flex" }}>
-                    <span className="m-link__label">Read Article</span>
-                    <svg className="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
-                  </Link>
-                </li>
+                {posts.slice(0, 3).map((post) => {
+                  const titleText = stripHtmlAndDecode(post.title?.rendered || "Insight");
+                  const rawExcerpt = stripHtmlAndDecode(post.excerpt?.rendered || "");
+                  const excerpt =
+                    rawExcerpt.length > 165 ? `${rawExcerpt.slice(0, 165).trim()}...` : rawExcerpt;
+                  const categoryName =
+                    post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Insights";
+                  const contentText = stripHtmlAndDecode(
+                    post.content?.rendered || post.excerpt?.rendered || ""
+                  );
+                  const words = contentText.split(/\s+/).filter(Boolean).length;
+                  const readTime = Math.max(2, Math.ceil(words / 180));
+                  const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  });
+
+                  return (
+                    <li key={post.id} className="story">
+                      <p className="m-text-6 story__meta">
+                        <span>{categoryName}</span> &middot;{" "}
+                        <time dateTime={post.date}>{formattedDate}</time> &middot; {readTime} min read
+                      </p>
+                      <h3 className="m-text-7">
+                        <Link
+                          href={`/insights/${post.slug}`}
+                          style={{ color: "inherit", textDecoration: "none" }}
+                        >
+                          {titleText}
+                        </Link>
+                      </h3>
+                      <p className="m-text story__text">{excerpt}</p>
+                      <Link
+                        href={`/insights/${post.slug}`}
+                        className="m-link m-text-6"
+                        style={{ marginTop: "0.5rem", display: "inline-flex" }}
+                      >
+                        <span className="m-link__label">Read Article</span>
+                        <svg className="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+                        </svg>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           </section>

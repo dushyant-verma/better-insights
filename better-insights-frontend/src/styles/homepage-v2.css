@@ -2940,6 +2940,7 @@
   #tune {
     position: relative;
     isolation: isolate;
+    background: #0d0c11;
     color: var(--color-1);
     padding-block: clamp(4rem, 8vw, 7rem) var(--space-2);
   }
@@ -3620,7 +3621,7 @@
   #voices .voices__stars svg {
     width: 0.875rem;
     height: 0.875rem;
-    fill: var(--color-4);
+    fill: #111113;
   }
 
   @media (max-width: 63.99rem) {
@@ -4123,7 +4124,6 @@
     }
 
     #rooms.is-track .rooms__place img {
-      left: -8%;
       width: 116%;
     }
 

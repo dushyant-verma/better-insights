@@ -4113,7 +4113,7 @@
     }
 
     #rooms.is-track .rooms__place img {
-      left: -8%;
+      /* left: -8%; */
       width: 116%;
     }
 
