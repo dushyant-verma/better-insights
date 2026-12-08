@@ -29,7 +29,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     }
   }, [searchOpen, leadModalOpen]);
 
-  const isCustomLayout = pathname === "/";
+  const isCustomLayout = pathname === "/" || pathname === "/homepage-v2";
 
   return (
     <>
